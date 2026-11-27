@@ -23,6 +23,14 @@ Done through the Luna Unity plugin window of package `com.unity.playworks.upp` 7
 The exact menu path and the export command line were not recorded when this KB was written; add them here when confirmed.
 Before exporting: confirm `luna.json` `scenes` lists only the scene you want to ship and that machine-specific local edits (`applicationID`, `msbuildWin64`, ...) are what you intend.
 
+### Debugging an export locally (verified 2026-11-18)
+
+- Build log: `LunaTemp/luna.log` (`[ Stage1 ]`..`[ Stage4 ]` lines, `[ error ]` lines); diagnostics: `LunaTemp/diagnostics-*.json` (LPxxxx codes).
+- The uploaded package is `LunaTemp/stage4/create-hub/<creativeName>_build.zip`; a Develop build is in `LunaTemp/stage4/develop/`. Unzip the package into a
+  scratch folder, serve it (`py -I -m http.server <port> --bind 127.0.0.1 --directory <folder>`), open `index.html` in a browser and read the console:
+  runtime script errors and missing shader variants show up there, not in the Unity console.
+- A fully magenta screen with a successful Stage1-4 means missing shader variants; see [03](03-luna-and-scenes.md) "Shader variant collection".
+
 ## Git
 
 - Remote: `github.com/AndreySevostyanov-azur/WoolCrushPlayble`; default branch `main`; current feature branch at the time of writing: `feature/new_mechanics`.

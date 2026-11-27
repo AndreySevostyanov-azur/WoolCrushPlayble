@@ -14,6 +14,21 @@
 - Luna package templates (`com.azur-marketing.*`) supply `InputFacade`, `Audio`, `Screens`, CTA button, orientation, post-process and time-scaler helpers used by the template scripts below.
 - `EditorBuildSettings` has all four scenes enabled in the order `Template`, `Template_2`, `Playable_4`, `Playable_3`; Luna ignores that and uses its own list above.
 
+### Shader variant collection (`Assets/SVC_Luna.asset`, 2026-11-18)
+
+Luna's shader variant collection, written by the plugin. Sections: `_shaderVariants` (variants found on scenes), `_usedByLunaBuild` (variants seen by Runtime Analysis),
+`_includedShaderVariants` / `_excludedShaderVariants` (manual), `_shaderParsedShaders` (compiled GLSL per variant), `_modifiedShaders`, `invalidShaders`.
+Shaders listed in `_modifiedShaders` have been dropped from the collection (Luna UI text: "Build and run develop to gather new changes or add it manually").
+
+**Footgun - magenta playable.** Commit `d602ea3` ("new_levels") shrank the asset from 9275 to 2145 lines: all 16 project shaders (Wool, WoolInst, ShadowMesh,
+IceTile, WoolHidden, SpriteOnTop, DragonFreeze, Sprite_alpha/add_Luna, ThreadsPlayebleURP, TMP, URP Unlit/FallbackError) went into `_modifiedShaders`,
+`invalidShaders: 1`, although no shader file changed (`git diff 06e616a HEAD -- '*.shader' '*.shadergraph'` is empty). The Luna build still passed all
+four stages, but the playable rendered fully magenta: the browser console logged `"<Shader>/<LightMode>/_" is not found and replaced as missing shader.`
+for Wool_Instanced, ShadowMesh, DragonFreeze, Sprite_alpha_Luna, SpriteOnTop, Sprites/Default, UI/Default. Why Luna marked the shaders as modified was not
+established. On 2026-11-18 the asset was restored from `06e616a` in the working tree (not committed); whether the next export renders correctly is
+**not verified**. If the problem returns: check `_modifiedShaders` first; restoring from `06e616a` or a Develop build + full playthrough (Runtime Analysis)
+are the two remedies. A local `luna.json` edit also had `disableRuntimeAnalysisForShaders: true` (committed value `false`); its effect was not verified.
+
 ### Template scripts (`Assets/Playable/Scripts`, namespace `Azur.Playable*`)
 
 | Script | Role | Notes |
