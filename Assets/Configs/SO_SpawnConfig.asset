@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d60c92942c964d478ee037f5ebcaea2, type: 3}
+  m_Name: SO_SpawnConfig
+  m_EditorClassIdentifier: 
+  Delays: {x: 0, y: 3}
+  Balloons:
+  - Health: 1
+    Chance: 1.2834349e+22
+    Prefab: {fileID: 2403384423013680344, guid: c8ca83e04a441d34699ff15ca7cea856, type: 3}
+  - Health: 4
+    Chance: 2.3780825e+22
+    Prefab: {fileID: 7162849076574246415, guid: 18e6bdab6fcbe32418225d9b8ebd0ea8, type: 3}
+  - Health: 3
+    Chance: 3.2494442e+22
+    Prefab: {fileID: 5497588691089286139, guid: b175a0babf00c0144add99024ced13cc, type: 3}
+  - Health: 2
+    Chance: 3.5169375e+22
+    Prefab: {fileID: 5531507003537483170, guid: 39f48f321522a4e478147374adcf0e0a, type: 3}

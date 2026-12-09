@@ -28,9 +28,12 @@ namespace Playeble.Scripts.Gameplay.Dragon
         private EcsPool<DragonHeadMove> _headMovePool;
         private EcsPool<SplinePathRef> _pathPool;
         private EcsPool<DragonPart> _partPool;
+        private int _blocksTotal;
 
         public void Init(IEcsSystems systems)
         {
+            _blocksTotal = CountAliveBlocks();
+
             _world = systems.GetWorld();
             _headMovePool = _world.GetPool<DragonHeadMove>();
             _pathPool = _world.GetPool<SplinePathRef>();
@@ -61,6 +64,8 @@ namespace Playeble.Scripts.Gameplay.Dragon
             {
                 return;
             }
+
+            var boardRemaining01 = _blocksTotal > 0 ? (float)CountAliveBlocks() / _blocksTotal : 1f;
 
             var entities = _headFilter.GetRawEntities();
             var count = _headFilter.GetEntitiesCount();
@@ -110,19 +115,38 @@ namespace Playeble.Scripts.Gameplay.Dragon
                     head.BaseSpeed = baseSpeed;
                 }
 
-                head.Speed = settings.EvaluateSpeed(baseSpeed, head.Distance, length);
+                var stopRemaining = _ctx != null ? _ctx.DragonStopRemaining : settings.EndStopDistance;
+                head.Speed = settings.EvaluateSpeed(baseSpeed, head.Distance, length, boardRemaining01, stopRemaining);
 
                 if (!_loggedFirstTick)
                 {
                     _loggedFirstTick = true;
                     Debug.Log(
-                        $"{nameof(DragonVariableAccelerationSystem)} active(step): dist={head.Distance:0.###} len={length:0.###} base={baseSpeed:0.###} speed={head.Speed:0.###} " +
-                        $"accelUntil={settings.AccelerationUntilDistance:0.###} accelMul={settings.AccelerationMultiplier:0.###} " +
-                        $"decelRemain={settings.DecelerationRemainingDistance:0.###} decelMul={settings.DecelerationMultiplier:0.###}");
+                        $"{nameof(DragonVariableAccelerationSystem)} active: dist={head.Distance:0.###} len={length:0.###} base={baseSpeed:0.###} speed={head.Speed:0.###} blocks={_blocksTotal}");
                 }
 
                 headDense[headIdx] = head;
             }
+        }
+
+        private int CountAliveBlocks()
+        {
+            var blocks = _ctx != null ? _ctx.Blocks : null;
+            if (blocks == null)
+            {
+                return 0;
+            }
+
+            var count = 0;
+            for (var i = 0; i < blocks.Length; i++)
+            {
+                if (blocks[i] != null && blocks[i].gameObject.activeInHierarchy)
+                {
+                    count++;
+                }
+            }
+
+            return count;
         }
 
         private static float GetPathLengthSafe(CinemachinePath path)

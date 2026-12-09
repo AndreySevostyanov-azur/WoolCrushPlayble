@@ -150,7 +150,32 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
                     }
                 }
 
-                var progress = Mathf.Clamp(spool.Current, 0, selectedVisual.CoilsImage != null ? selectedVisual.CoilsImage.Length : 0);
+                // WoolCrush SlotSyncSystem: while the slot unwinds a scale (TargetData),
+                // the coil being wound is already shown (coils = Current + 1) and the rope starts from the next coil.
+                var windIdx = windSparse[e];
+                var hasWindTarget = false;
+                var windTargetPos = default(Vector3);
+                if (windIdx > 0)
+                {
+                    var wind = windDense[windIdx];
+                    var targetEntity = wind.TargetEntity;
+                    if (targetEntity >= 0 && targetEntity < markerSparse.Length)
+                    {
+                        var markerIdx = markerSparse[targetEntity];
+                        if (markerIdx > 0)
+                        {
+                            var marker = markerDense[markerIdx].Value;
+                            if (marker != null)
+                            {
+                                hasWindTarget = true;
+                                windTargetPos = marker.transform.position;
+                            }
+                        }
+                    }
+                }
+
+                var coilCount = Mathf.Clamp(spool.Current + (hasWindTarget ? 1 : 0), 0, selectedVisual.CoilsImage != null ? selectedVisual.CoilsImage.Length : 0);
+                var progress = coilCount;
                 var images = selectedVisual.CoilsImage;
                 if (images != null)
                 {
@@ -171,51 +196,24 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
                         if (img.gameObject.activeSelf != shouldBeActive)
                         {
                             img.gameObject.SetActive(shouldBeActive);
+                            if (shouldBeActive)
+                            {
+                                view.PlayNewCoil(img.transform);
+                            }
                         }
                     }
                 }
 
-                // Rope: from current coil position to dragon head.
+                // Rope: from the coil after the wound ones to the target scale.
                 if (view.Rope != null)
                 {
-                    var windIdx = windSparse[e];
-                    var hasWindTarget = false;
-                    var windTargetPos = default(Vector3);
-                    if (windIdx > 0)
-                    {
-                        var wind = windDense[windIdx];
-                        var targetEntity = wind.TargetEntity;
-                        if (targetEntity >= 0 && targetEntity < markerSparse.Length)
-                        {
-                            var markerIdx = markerSparse[targetEntity];
-                            if (markerIdx > 0)
-                            {
-                                var marker = markerDense[markerIdx].Value;
-                                if (marker != null)
-                                {
-                                    hasWindTarget = true;
-                                    windTargetPos = marker.transform.position;
-                                }
-                            }
-                        }
-                    }
-
                     // Rope is visible only while slot actively unwinds a target scale.
-                    view.Rope.Show(hasWindTarget);
-                    if (hasWindTarget)
+                    var canDrawRope = hasWindTarget && images != null && images.Length > 0;
+                    view.Rope.Show(canDrawRope);
+                    if (canDrawRope)
                     {
                         view.Rope.SetColor(colorType);
-                        var coilIndex = spool.Current;
-                        if (images != null && images.Length > 0)
-                        {
-                            coilIndex = Mathf.Clamp(coilIndex, 0, images.Length - 1);
-                        }
-                        else
-                        {
-                            coilIndex = 0;
-                        }
-                        var startPos = selectedVisual.GetCoilPosition(coilIndex);
-                        view.Rope.UpdateRope(startPos, windTargetPos);
+                        view.Rope.UpdateRope(selectedVisual.GetCoilTransform(coilCount), windTargetPos);
                     }
                 }
             }

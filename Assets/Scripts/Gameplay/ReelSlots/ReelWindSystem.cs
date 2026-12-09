@@ -10,9 +10,6 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
         private readonly GameContext _ctx;
         private const float DisposeDuration = 0.12f;
 
-        private Canvas _windCanvas;
-        private bool _windCanvasResolved;
-
         private EcsWorld _world;
         private EcsFilter _slots;
         private EcsFilter _scaleCandidates;
@@ -53,40 +50,33 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
         {
             var dt = Time.deltaTime;
             var secondsPerScale = _ctx != null ? _ctx.WindSecondsPerScale : 0.35f;
+            // Авто-победа: блоков на поле нет — смотка ускорена и без зоны (BorderlessZone).
+            var autoWin = _ctx != null && _ctx.AutoWinActive;
+            if (autoWin)
+            {
+                secondsPerScale = _ctx.BoostedWindSecondsPerScale;
+            }
+
             if (secondsPerScale < 0.01f)
             {
                 secondsPerScale = 0.01f;
             }
 
-            // Зона смотки: чешуйку можно смотать, только если она ниже линии
-            // смотки (меньший экранный Y; 0% = низ экрана). Линию позиционирует
-            // GameBootstrap. Если линия/камера не заданы — gate выключен.
+            // Зона смотки как в WoolCrush RopeReachSystem: центр чешуйки на экране ниже
+            // NoBoostThreshold высоты (0 = низ экрана) и внутри [1 - BordersThreshold, BordersThreshold]
+            // ширины. Считается от экрана, а не от линии на канвасе: линия (если есть) — только визуал,
+            // поэтому зона работает и в сценах без неё. Авто-победа (BorderlessZone) — без зоны.
             var worldCamera = _ctx != null ? _ctx.WorldCamera : null;
-            var windGateEnabled = false;
+            var windGateEnabled = !autoWin && worldCamera != null;
             var windLineScreenY = 0f;
-            if (_ctx != null && _ctx.WindZoneLine != null && worldCamera != null)
+            var windMinScreenX = 0f;
+            var windMaxScreenX = 0f;
+            if (windGateEnabled)
             {
-                // Канвас берём у самой линии, а не из _ctx.UiCanvas: линия может
-                // жить на другом канвасе (например ScreenSpaceCamera). Иначе для
-                // SSCamera-канваса camera=null и WorldToScreenPoint даёт неверный
-                // Y -> ни одна чешуйка не проходит gate, смотка не работает.
-                if (!_windCanvasResolved)
-                {
-                    _windCanvasResolved = true;
-                    var c = _ctx.WindZoneLine.GetComponentInParent<Canvas>();
-                    _windCanvas = c != null ? c.rootCanvas : _ctx.UiCanvas;
-                }
-
-                Camera canvasCam = null;
-                var canvas = _windCanvas;
-                if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
-                {
-                    canvasCam = canvas.worldCamera != null ? canvas.worldCamera : worldCamera;
-                }
-
-                windLineScreenY = RectTransformUtility
-                    .WorldToScreenPoint(canvasCam, _ctx.WindZoneLine.position).y;
-                windGateEnabled = true;
+                var borders = Mathf.Clamp01(_ctx.WindZoneBorders01);
+                windLineScreenY = Mathf.Clamp01(_ctx.WindZoneHeight01) * worldCamera.pixelHeight;
+                windMinScreenX = (1f - borders) * worldCamera.pixelWidth;
+                windMaxScreenX = borders * worldCamera.pixelWidth;
             }
 
             var hasPathEnd = false;
@@ -202,6 +192,8 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
                         partSparse,
                         windGateEnabled,
                         windLineScreenY,
+                        windMinScreenX,
+                        windMaxScreenX,
                         worldCamera);
                     target = GetMarkerByEntity(targetEntity, markerDense, markerSparse);
                     if (targetEntity < 0 || target == null)
@@ -213,8 +205,14 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
 
                     target.SetUnwinding(true);
                     target.SetCutout(1f);
+                    target.PlayRemoveEffect();
                     wind.TargetEntity = targetEntity;
                     wind.Progress01 = 0f;
+                    RequestDragonPull(GetBodyIndexByEntity(targetEntity, partDense, partSparse), secondsPerScale);
+                    if (_ctx != null)
+                    {
+                        _ctx.PlaySfx(Playeble.Scripts.Gameplay.Audio.SfxType.DragonCoil);
+                    }
                 }
 
                 wind.Progress01 += dt / secondsPerScale;
@@ -223,29 +221,9 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
 
                 if (wind.Progress01 >= 1f)
                 {
-                    var removedBodyIndex = GetBodyIndexByEntity(targetEntity, partDense, partSparse);
-                    if (removedBodyIndex >= 0)
-                    {
-                        var rebukeEntity = _world.NewEntity();
-                        _rebukeEventPool.Add(rebukeEntity);
-                        var rebukeDense = _rebukeEventPool.GetRawDenseItems();
-                        var rebukeSparse = _rebukeEventPool.GetRawSparseItems();
-                        if (rebukeEntity >= 0 && rebukeEntity < rebukeSparse.Length)
-                        {
-                            var rebukeIdx = rebukeSparse[rebukeEntity];
-                            if (rebukeIdx > 0)
-                            {
-                                var ev = rebukeDense[rebukeIdx];
-                                ev.RemovedBodyIndex = removedBodyIndex;
-                                ev.ShiftDistance = _ctx != null ? _ctx.DragonSegmentSpacing : 0f;
-                                rebukeDense[rebukeIdx] = ev;
-                            }
-                        }
-                    }
-
                     target.SetCutout(0f);
                     target.SetUnwinding(false);
-                    Object.Destroy(target.gameObject);
+                    target.DestroyKeepingEffects();
                     _world.DelEntity(targetEntity);
 
                     spool.Current = spool.Current + 1;
@@ -263,6 +241,35 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
 
                 windDense[windIdx] = wind;
             }
+        }
+
+        private void RequestDragonPull(int removedBodyIndex, float duration)
+        {
+            if (removedBodyIndex < 0)
+            {
+                return;
+            }
+
+            var rebukeEntity = _world.NewEntity();
+            _rebukeEventPool.Add(rebukeEntity);
+            var rebukeDense = _rebukeEventPool.GetRawDenseItems();
+            var rebukeSparse = _rebukeEventPool.GetRawSparseItems();
+            if (rebukeEntity < 0 || rebukeEntity >= rebukeSparse.Length)
+            {
+                return;
+            }
+
+            var rebukeIdx = rebukeSparse[rebukeEntity];
+            if (rebukeIdx <= 0)
+            {
+                return;
+            }
+
+            var ev = rebukeDense[rebukeIdx];
+            ev.RemovedBodyIndex = removedBodyIndex;
+            ev.ShiftDistance = _ctx != null ? _ctx.DragonSegmentSpacing : 0f;
+            ev.Duration = duration;
+            rebukeDense[rebukeIdx] = ev;
         }
 
         private DragonScaleMarker GetMarkerByEntity(int entity, DragonScaleMarkerRef[] markerDense, int[] markerSparse)
@@ -293,6 +300,8 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
             int[] partSparse,
             bool windGateEnabled,
             float windLineScreenY,
+            float windMinScreenX,
+            float windMaxScreenX,
             Camera worldCamera)
         {
             var entities = _scaleCandidates.GetRawEntities();
@@ -339,21 +348,17 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
 
                 var p = marker.transform.position;
 
-                // Чешуйка должна быть ниже линии смотки (меньший экранный Y).
-                if (windGateEnabled && worldCamera != null)
+                // Центр чешуйки должен быть в зоне смотки (см. Run).
+                if (windGateEnabled)
                 {
-                    var screenY = worldCamera.WorldToScreenPoint(p).y;
-                    if (screenY > windLineScreenY)
+                    var screen = worldCamera.WorldToScreenPoint(p);
+                    if (screen.z < 0f
+                        || screen.y > windLineScreenY
+                        || screen.x < windMinScreenX
+                        || screen.x > windMaxScreenX)
                     {
                         continue;
                     }
-                }
-
-                // Чешуйку можно смотать только когда она полностью вошла
-                // в видимую зону по горизонтали (левый и правый края на экране).
-                if (worldCamera != null && !IsHorizontallyVisible(marker.Renderer, worldCamera))
-                {
-                    continue;
                 }
 
                 if (partIndex < bestPartIndex)
@@ -391,42 +396,6 @@ namespace Playeble.Scripts.Gameplay.ReelSlots
             }
 
             return bestEntity;
-        }
-
-        private static bool IsHorizontallyVisible(Renderer renderer, Camera cam)
-        {
-            // Нет данных о габаритах/камере -> не блокируем смотку.
-            if (renderer == null || cam == null)
-            {
-                return true;
-            }
-
-            var b = renderer.bounds;
-            var c = b.center;
-            var e = b.extents;
-
-            var minX = float.MaxValue;
-            var maxX = float.MinValue;
-
-            for (var i = 0; i < 8; i++)
-            {
-                var corner = new Vector3(
-                    c.x + ((i & 1) == 0 ? -e.x : e.x),
-                    c.y + ((i & 2) == 0 ? -e.y : e.y),
-                    c.z + ((i & 4) == 0 ? -e.z : e.z));
-
-                var sp = cam.WorldToScreenPoint(corner);
-                if (sp.z < 0f)
-                {
-                    // Угол за камерой — считаем чешуйку ещё не вошедшей в зону.
-                    return false;
-                }
-
-                if (sp.x < minX) minX = sp.x;
-                if (sp.x > maxX) maxX = sp.x;
-            }
-
-            return minX >= 0f && maxX <= Screen.width;
         }
 
         private int GetBodyIndexByEntity(int entity, DragonPart[] partDense, int[] partSparse)

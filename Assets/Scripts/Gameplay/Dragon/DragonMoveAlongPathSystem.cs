@@ -137,24 +137,18 @@ namespace Playeble.Scripts.Gameplay.Dragon
                 }
 
                 headMove.Distance += headMove.Speed * dt;
-                var forwardDistanceForSpawn = headMove.Distance;
                 headMove.Distance -= headShiftDelta;
                 if (headMove.Distance < 0f)
                 {
                     headMove.Distance = 0f;
                 }
 
-                var length = path.PathLength - 1f;
-
                 // Проигрыш = факт остановки дракона: он доезжает до точки
                 // hard-stop (remaining <= EndStopDistance) и больше не движется.
                 // Завязываемся на тот же параметр остановки, а не на магическую
                 // константу -1f, иначе при большом EndStopDistance дракон
                 // останавливается раньше порога и проигрыш не наступает никогда.
-                var accelSettings = _ctx != null ? _ctx.DragonVariableAccelerationSettings : null;
-                var stopRemaining = accelSettings != null && accelSettings.EndStopDistance > 0f
-                    ? accelSettings.EndStopDistance
-                    : 0f;
+                var stopRemaining = _ctx != null ? _ctx.DragonStopRemaining : 0f;
                 var endDistance = path.PathLength - stopRemaining;
                 if (endDistance < 0f)
                 {
@@ -169,27 +163,6 @@ namespace Playeble.Scripts.Gameplay.Dragon
                         headMove.ReachedEndRaised = true;
                         var eventEntity = _world.NewEntity();
                         _reachedEndEventPool.Add(eventEntity);
-                    }
-                }
-
-                // Spawn progression should use pure forward travel and should not be rewound by rebuke.
-                if (headEntity >= 0 && headEntity < progressSparse.Length)
-                {
-                    var progressIdx = progressSparse[headEntity];
-                    if (progressIdx > 0)
-                    {
-                        var progress = progressDense[progressIdx];
-                        var spawnDistance = forwardDistanceForSpawn;
-                        if (spawnDistance > length)
-                        {
-                            spawnDistance = length;
-                        }
-
-                        if (spawnDistance > progress.MaxHeadDistanceReached)
-                        {
-                            progress.MaxHeadDistanceReached = spawnDistance;
-                            progressDense[progressIdx] = progress;
-                        }
                     }
                 }
 
@@ -221,6 +194,9 @@ namespace Playeble.Scripts.Gameplay.Dragon
                 ApplyTransform(path, headMove.Distance, tr);
                 headMoveDense[headMoveIdx] = headMove;
             }
+
+            var trailingDistance = float.PositiveInfinity;
+            var trailingHead = -1;
 
             var followEntities = _followFilter.GetRawEntities();
             var followCount = _followFilter.GetEntitiesCount();
@@ -283,6 +259,12 @@ namespace Playeble.Scripts.Gameplay.Dragon
                     distance += totalAppliedShift;
                 }
 
+                if (distance < trailingDistance)
+                {
+                    trailingDistance = distance;
+                    trailingHead = headEntity;
+                }
+
                 if (distance < 0f)
                 {
                     distance = 0f;
@@ -297,10 +279,99 @@ namespace Playeble.Scripts.Gameplay.Dragon
                 ApplyTransform(path, distance, tr);
             }
 
+            BakeFinishedRebukes(followDense, followSparse, partDense, partSparse);
+            WriteSpawnProgress(headEntities, headCount, headMoveDense, headMoveSparse, progressDense, progressSparse, trailingDistance, trailingHead);
+
             for (var i = 0; i < _rebukeEventsToDelete.Count; i++)
             {
                 _world.DelEntity(_rebukeEventsToDelete[i]);
             }
+        }
+
+        private void BakeFinishedRebukes(DragonFollowHead[] followDense, int[] followSparse, DragonPart[] partDense, int[] partSparse)
+        {
+            for (var r = _activeRebukes.Count - 1; r >= 0; r--)
+            {
+                var rebuke = _activeRebukes[r];
+                if (rebuke.Elapsed < rebuke.Duration)
+                {
+                    continue;
+                }
+
+                var followEntities = _followFilter.GetRawEntities();
+                var followCount = _followFilter.GetEntitiesCount();
+                for (var i = 0; i < followCount; i++)
+                {
+                    var e = followEntities[i];
+                    if (e < 0 || e >= followSparse.Length || e >= partSparse.Length)
+                    {
+                        continue;
+                    }
+
+                    var followIdx = followSparse[e];
+                    var partIdx = partSparse[e];
+                    if (followIdx <= 0 || partIdx <= 0)
+                    {
+                        continue;
+                    }
+
+                    if (!IsBehindRemoved(partDense[partIdx], rebuke.RemovedBodyIndex))
+                    {
+                        continue;
+                    }
+
+                    var follow = followDense[followIdx];
+                    follow.OffsetDistance -= rebuke.AppliedShift;
+                    followDense[followIdx] = follow;
+                }
+
+                _activeRebukes.RemoveAt(r);
+            }
+        }
+
+        private void WriteSpawnProgress(
+            int[] headEntities,
+            int headCount,
+            DragonHeadMove[] headMoveDense,
+            int[] headMoveSparse,
+            DragonSpawnProgress[] progressDense,
+            int[] progressSparse,
+            float trailingDistance,
+            int trailingHead)
+        {
+            var activeCompensation = GetTotalAppliedShift();
+            for (var i = 0; i < headCount; i++)
+            {
+                var headEntity = headEntities[i];
+                if (headEntity < 0 || headEntity >= progressSparse.Length || headEntity >= headMoveSparse.Length)
+                {
+                    continue;
+                }
+
+                var progressIdx = progressSparse[headEntity];
+                var headMoveIdx = headMoveSparse[headEntity];
+                if (progressIdx <= 0 || headMoveIdx <= 0)
+                {
+                    continue;
+                }
+
+                var progress = progressDense[progressIdx];
+                progress.TrailingDistance = trailingHead == headEntity
+                    ? trailingDistance
+                    : headMoveDense[headMoveIdx].Distance;
+                progress.ActiveCompensation = activeCompensation;
+                progressDense[progressIdx] = progress;
+            }
+        }
+
+        private static bool IsBehindRemoved(DragonPart part, int removedBodyIndex)
+        {
+            if (part.Kind == DragonPartKind.Tail)
+            {
+                return true;
+            }
+
+            return part.Kind == DragonPartKind.Body && part.Index > removedBodyIndex;
         }
 
         private void ReadAndQueueRebukeEvents(DragonRebukeRequestEvent[] rebukeRequestDense, int[] rebukeRequestSparse)
@@ -330,7 +401,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
                     rebuke.RemovedBodyIndex = request.RemovedBodyIndex;
                     rebuke.ShiftDistance = request.ShiftDistance;
                     rebuke.Elapsed = 0f;
-                    rebuke.Duration = GetRebukeDuration();
+                    rebuke.Duration = request.Duration > 0.0001f ? request.Duration : GetRebukeDuration();
                     rebuke.AppliedShift = 0f;
                     _activeRebukes.Add(rebuke);
                 }
@@ -351,7 +422,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
                     rebuke.Elapsed = rebuke.Duration;
                 }
 
-                var newApplied = EvaluateRebukeShift(rebuke.ShiftDistance, rebuke.Elapsed, rebuke.Duration);
+                var newApplied = EvaluateRebukeShift(rebuke.ShiftDistance, rebuke.Elapsed, rebuke.Duration, _ctx != null ? _ctx.DragonPullCurve : null);
                 var delta = newApplied - rebuke.AppliedShift;
                 if (delta > 0f)
                 {
@@ -382,7 +453,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
             for (var i = 0; i < _activeRebukes.Count; i++)
             {
                 var rebuke = _activeRebukes[i];
-                if (bodyIndex >= rebuke.RemovedBodyIndex)
+                if (bodyIndex > rebuke.RemovedBodyIndex)
                 {
                     sum += rebuke.AppliedShift;
                 }
@@ -402,7 +473,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
             return d;
         }
 
-        private static float EvaluateRebukeShift(float shiftDistance, float elapsed, float duration)
+        private static float EvaluateRebukeShift(float shiftDistance, float elapsed, float duration, HermiteCurve curve)
         {
             if (duration <= 0.0001f)
             {
@@ -410,8 +481,13 @@ namespace Playeble.Scripts.Gameplay.Dragon
             }
 
             var t = Mathf.Clamp01(elapsed / duration);
-            var smooth = Mathf.SmoothStep(0f, 1f, t);
-            return Mathf.Lerp(0f, shiftDistance, smooth);
+            var eased = curve != null ? curve.Evaluate(t) : Mathf.SmoothStep(0f, 1f, t);
+            if (t >= 1f)
+            {
+                eased = 1f;
+            }
+
+            return shiftDistance * Mathf.Max(0f, eased);
         }
 
         private static void ApplyTransform(CinemachinePath path, float distance, Transform target)

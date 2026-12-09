@@ -2,7 +2,7 @@
     "version": "7.1.0",
     "projectId": "7e8230cc-65de-4aba-8d6c-64c69b51c8cd",
     "applicationID": 36343,
-    "creativeName": "WQ_Playable_4",
+    "creativeName": "NewFeeling",
     "pgServer": "EU",
     "window": {
         "‐⁙": true
@@ -119,8 +119,8 @@
             ],
             "externalJSLibraries": [],
             "scriptingDefines": [],
-            "msbuildVersion": "16.10",
-            "monoVersion": "N/A",
+            "msbuildVersion": "17.14",
+            "monoVersion": "9.0.13",
             "dotnetVersion": "8.0.206"
         },
         "assets": {
@@ -131,26 +131,23 @@
                 "Assets/Localization/Strings/",
                 "Assets/Scenes/SampleScenePerspective_Profiles/PostProcessProfile.asset",
                 "**/Editor/",
-                "Assets/TextMesh Pro/Sprites/EmojiOne.png",
                 "Assets/PlayablesPlugins/LocalizationUtil/Resources/Settings/LocaleSettings.asset",
                 "Assets/PlayablesPlugins/LsoCreator/Resources/Settings/LocaleSettings.asset"
             ],
             "includes": [
-                "Assets/Resources/DOTweenSettings.asset",
                 "Assets/3rd/TextMesh Pro/Resources/TMP Settings.asset",
                 "Assets/_Azur/Localization/Configurations/FontSettingsTMP.asset",
                 "Assets/_Azur/_SharedAssets/Localization/Configurations/FontSettingsTMP.asset",
                 "Assets/_Playable/_SharedAssets/Localization/Configurations/FontSettingsTMP.asset",
                 "Assets/PlayablesPlugins/Localization/Configurations/FontSettingsTMP.asset",
-                "Assets/PlayablesPlugins/Localization/Examples/ExampleAssets/Configurations/FontSettingsTMP.asset",
-                "Assets/TextMesh Pro/Resources/TMP Settings.asset"
+                "Assets/PlayablesPlugins/Localization/Examples/ExampleAssets/Configurations/FontSettingsTMP.asset"
             ]
         },
         "scenes": [
-            "Assets/Playable/Scenes/Playable_4.unity"
+            "Assets/Playable/Scenes/Template.unity"
         ],
         "disabledScenes": [
-            "Assets/Playable/Scenes/Template.unity",
+            "Assets/Playable/Scenes/Playable_4.unity",
             "Assets/Playable/Scenes/Template_2.unity"
         ],
         "startupScene": 0,
@@ -625,7 +622,7 @@
             },
             {
                 "name": "UnityEngine.UI.Selectable.SelectionState",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.UI.Selectable.Transition",
@@ -7549,7 +7546,7 @@
             },
             {
                 "name": "UnityEngine.UI.Image.FillMethod",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.UI.InputField.CharacterValidation",
@@ -7765,10 +7762,6 @@
             },
             {
                 "name": "TMPro.FloatTween",
-                "excluded": true
-            },
-            {
-                "name": "TMPro.TextMeshPro",
                 "excluded": true
             },
             {
@@ -8980,6 +8973,10 @@
                 "excluded": true
             },
             {
+                "name": "Leopotam.EcsLite.EcsFilter.Enumerator",
+                "excluded": true
+            },
+            {
                 "name": "Leopotam.EcsLite.EcsPackedEntityWithWorld",
                 "excluded": true
             },
@@ -9036,6 +9033,10 @@
                 "excluded": true
             },
             {
+                "name": "Azur.Playable.OrientationChanger.Ratio",
+                "excluded": false
+            },
+            {
                 "name": "Azur.Playable.TimeScaler.CurveType",
                 "excluded": true
             },
@@ -9060,6 +9061,18 @@
                 "excluded": true
             },
             {
+                "name": "AzurGames.Wool.Gameplay.BoxType",
+                "excluded": false
+            },
+            {
+                "name": "AzurGames.Wool.Gameplay.SlotStates",
+                "excluded": false
+            },
+            {
+                "name": "AzurGames.Wool.Gameplay.SpoolSpriteData",
+                "excluded": false
+            },
+            {
                 "name": "DG.Tweening.DOTweenCYInstruction",
                 "excluded": true
             },
@@ -9068,12 +9081,48 @@
                 "excluded": true
             },
             {
+                "name": "Leopotam.EcsLite.IEcsSystems",
+                "excluded": false
+            },
+            {
+                "name": "Leopotam.EcsLite.IEcsSystem",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.GameBootstrap.BindType",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Colors",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Dragon.DragonBreathState",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Dragon.DragonPartKind",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Movements.BlockMoveType",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Selection.ClickableBlockView",
+                "excluded": false
+            },
+            {
                 "name": "Azur.Playable.GameScreen",
                 "excluded": true
             },
             {
                 "name": "Azur.Playable.LoseScreen",
                 "excluded": true
+            },
+            {
+                "name": "Azur.Playable.StartScreen",
+                "excluded": false
             },
             {
                 "name": "Azur.Playable.UI.Example.GameScreen",
@@ -9100,64 +9149,12 @@
                 "excluded": true
             },
             {
-                "name": "Leopotam.EcsLite.IEcsPostDestroySystem",
-                "excluded": true
-            },
-            {
-                "name": "Azur.Playable.OrientationChanger.Ratio",
-                "excluded": false
-            },
-            {
-                "name": "AzurGames.Wool.Gameplay.BoxType",
-                "excluded": false
-            },
-            {
-                "name": "AzurGames.Wool.Gameplay.SlotStates",
-                "excluded": false
-            },
-            {
-                "name": "Leopotam.EcsLite.IEcsPool",
-                "excluded": false
-            },
-            {
-                "name": "Leopotam.EcsLite.IEcsSystems",
-                "excluded": false
-            },
-            {
-                "name": "Leopotam.EcsLite.IEcsAutoCopy$1",
-                "excluded": false
-            },
-            {
-                "name": "Leopotam.EcsLite.IEcsAutoReset$1",
-                "excluded": false
-            },
-            {
-                "name": "Leopotam.EcsLite.IEcsSystem",
-                "excluded": false
-            },
-            {
-                "name": "Playeble.Scripts.GameBootstrap.BindType",
-                "excluded": false
-            },
-            {
-                "name": "Playeble.Scripts.Gameplay.Colors",
-                "excluded": false
-            },
-            {
-                "name": "Playeble.Scripts.Gameplay.Dragon.DragonPartKind",
-                "excluded": false
-            },
-            {
-                "name": "Playeble.Scripts.Gameplay.Selection.ClickableBlockView",
-                "excluded": false
-            },
-            {
-                "name": "Azur.Playable.StartScreen",
-                "excluded": false
-            },
-            {
                 "name": "Leopotam.EcsLite.IEcsInitSystem",
                 "excluded": false
+            },
+            {
+                "name": "Leopotam.EcsLite.IEcsPostDestroySystem",
+                "excluded": true
             },
             {
                 "name": "Leopotam.EcsLite.IEcsPostRunSystem",
@@ -9172,15 +9169,27 @@
                 "excluded": false
             },
             {
-                "name": "Playeble.Scripts.Gameplay.Movements.BlockMoveType",
+                "name": "Leopotam.EcsLite.IEcsPool",
                 "excluded": false
             },
             {
-                "name": "AzurGames.Wool.Gameplay.SpoolSpriteData",
+                "name": "Leopotam.EcsLite.IEcsAutoCopy$1",
                 "excluded": false
             },
             {
-                "name": "Playeble.Scripts.Gameplay.Dragon.DragonBreathState",
+                "name": "Leopotam.EcsLite.IEcsAutoReset$1",
+                "excluded": false
+            },
+            {
+                "name": "AzurGames.Wool.Gameplay.SlotView.SpoolAnim",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Audio.SfxType",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Kitten.KittenMood",
                 "excluded": false
             }
         ],
@@ -12815,7 +12824,7 @@
                     },
                     {
                         "name": "Count#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "IsReadOnly#get",
@@ -18389,7 +18398,7 @@
                     },
                     {
                         "name": "SetVector$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetVector",
@@ -18687,7 +18696,7 @@
                     },
                     {
                         "name": "up#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "up#set",
@@ -19889,7 +19898,7 @@
                     },
                     {
                         "name": "bounds#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sortingOrder#get",
@@ -20847,7 +20856,7 @@
                     },
                     {
                         "name": "rootCanvas#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sortingLayerName#get",
@@ -20859,7 +20868,7 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDestroy",
@@ -21023,7 +21032,7 @@
                     },
                     {
                         "name": "normalColor#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "highlightedColor#get",
@@ -21043,7 +21052,7 @@
                     },
                     {
                         "name": "colorMultiplier#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "colorMultiplier#set",
@@ -21437,7 +21446,7 @@
                     },
                     {
                         "name": "uiScaleMode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "uiScaleMode#set",
@@ -21445,7 +21454,7 @@
                     },
                     {
                         "name": "screenMatchMode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "screenMatchMode#set",
@@ -21453,7 +21462,7 @@
                     },
                     {
                         "name": "referenceResolution#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "referenceResolution#set",
@@ -21589,11 +21598,11 @@
                     },
                     {
                         "name": "CrossFadeColor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CrossFadeColor$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetLayoutDirty",
@@ -21959,7 +21968,7 @@
                     },
                     {
                         "name": "type#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fillMethod#get",
@@ -21967,7 +21976,7 @@
                     },
                     {
                         "name": "fillMethod#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fillCenter#get",
@@ -21983,7 +21992,7 @@
                     },
                     {
                         "name": "fillOrigin#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fillClockwise#get",
@@ -21999,7 +22008,7 @@
                     },
                     {
                         "name": "fillAmount#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "preserveAspect#get",
@@ -22007,7 +22016,7 @@
                     },
                     {
                         "name": "preserveAspect#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "material#set",
@@ -22605,27 +22614,27 @@
                     },
                     {
                         "name": "enableWordWrapping#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "enableKerning#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "enableExtraPadding#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "enableTintAllSprites#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "enableParseEscapeCharacters#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "enableRaycastTarget#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "getFontFeaturesAtRuntime#get",
@@ -22645,15 +22654,15 @@
                     },
                     {
                         "name": "defaultFontSize#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "defaultTextAutoSizingMinRatio#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "defaultTextAutoSizingMaxRatio#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "defaultTextMeshProTextContainerSize#get",
@@ -22665,11 +22674,11 @@
                     },
                     {
                         "name": "autoSizeTextContainer#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "isTextObjectScaleStatic#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "isTextObjectScaleStatic#set",
@@ -24971,7 +24980,7 @@
                     },
                     {
                         "name": "normalTrigger#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "highlightedTrigger#get",
@@ -25645,7 +25654,7 @@
                     },
                     {
                         "name": "isRootLayoutGroup#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
@@ -25665,7 +25674,7 @@
                     },
                     {
                         "name": "OnRectTransformDimensionsChange",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
@@ -25683,7 +25692,7 @@
                 "instanceMethods": [
                     {
                         "name": "onClick#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -26491,7 +26500,7 @@
                     },
                     {
                         "name": "font#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fontSharedMaterial#get",
@@ -26643,7 +26652,7 @@
                     },
                     {
                         "name": "enableAutoSizing#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fontSizeMin#get",
@@ -26651,7 +26660,7 @@
                     },
                     {
                         "name": "fontSizeMin#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fontSizeMax#get",
@@ -26659,7 +26668,7 @@
                     },
                     {
                         "name": "fontSizeMax#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "fontStyle#get",
@@ -26695,7 +26704,7 @@
                     },
                     {
                         "name": "alignment#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "characterSpacing#get",
@@ -34037,11 +34046,11 @@
                     },
                     {
                         "name": "StringToHash",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "HashToString",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "isHuman#get",
@@ -34257,11 +34266,11 @@
                     },
                     {
                         "name": "SetTrigger$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetTrigger",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ResetTrigger$1",
@@ -34313,7 +34322,7 @@
                     },
                     {
                         "name": "SetBool",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetBool$1",
@@ -36973,7 +36982,7 @@
                 "instanceMethods": [
                     {
                         "name": "main#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "emission#get",
@@ -36997,7 +37006,7 @@
                     },
                     {
                         "name": "shape#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sizeBySpeed#get",
@@ -37209,7 +37218,7 @@
                     },
                     {
                         "name": "Stop",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Stop$1",
@@ -39055,7 +39064,7 @@
                     },
                     {
                         "name": "renderMode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "renderMode#set",
@@ -39071,11 +39080,11 @@
                     },
                     {
                         "name": "lengthScale#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "lengthScale#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "velocityScale#get",
@@ -40218,7 +40227,7 @@
                 ]
             },
             {
-                "className": "Azur.Playable.UI.ScreenBase",
+                "className": "UnityEngine.TextCore.LowLevel.FontEngine",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -40226,37 +40235,341 @@
                         "excluded": false
                     },
                     {
-                        "name": "Initialize",
+                        "name": "GetInstance",
+                        "excluded": true
+                    },
+                    {
+                        "name": "InitializeFontEngine",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DestroyFontEngine",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SendCancellationRequest",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LoadFontFace$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LoadFontFace$3",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LoadFontFace",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LoadFontFace$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LoadFontFace$4",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LoadFontFace$5",
                         "excluded": false
                     },
                     {
-                        "name": "Show",
+                        "name": "SetFaceSize",
                         "excluded": true
                     },
                     {
-                        "name": "Hide",
+                        "name": "GetFaceInfo",
                         "excluded": true
                     },
                     {
-                        "name": "ShowImmediate",
+                        "name": "LoadGlyph",
                         "excluded": true
                     },
                     {
-                        "name": "HideImmediate",
+                        "name": "TryGetGlyphWithUnicodeValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TryGetGlyphWithIndexValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TryPackGlyphInAtlas",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TryPackGlyphsInAtlas",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RenderGlyphToTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RenderGlyphsToTexture$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RenderGlyphsToTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RenderGlyphsToSharedTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TryAddGlyphToTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TryAddGlyphsToTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetGlyphPairAdjustmentTable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetGlyphPairAdjustmentRecords",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetGlyphPairAdjustmentRecords$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetGlyphIndex",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ResetAtlasTexture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
                         "excluded": false
                     },
                     {
-                        "name": "Fade",
+                        "name": "$ctor2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
                         "excluded": true
                     }
                 ]
             },
             {
-                "className": "Azur.Playable.Level",
+                "className": "UnityEngine.UI.LayoutElement",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
-                        "name": "StopLevel",
+                        "name": "minWidth#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "minWidth#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "minHeight#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "minHeight#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preferredWidth#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preferredWidth#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preferredHeight#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "preferredHeight#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "flexibleWidth#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "flexibleWidth#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "flexibleHeight#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "flexibleHeight#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "layoutPriority#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ignoreLayout#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ignoreLayout#set",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDidApplyAnimationProperties",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnTransformParentChanged",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CalculateLayoutInputHorizontal",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CalculateLayoutInputVertical",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetDirty",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "TMPro.GlyphPairKey",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor2",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.AnimatorTransitionInfo",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FromAlpha#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ToAlpha#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Complete#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Pending#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddTime",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsName",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.AnimatorTransitionInfo.NoTransitionInfo",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "IsName",
                         "excluded": true
                     }
                 ]
@@ -40392,64 +40705,6 @@
                 ]
             },
             {
-                "className": "Azur.Playable.OrientationChanger.Orientations",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Instance#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OrientationPickers#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDestroy",
-                        "excluded": true
-                    },
-                    {
-                        "name": "UpdateScreenRatio",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AddOrientationPicker",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RemoveOrientationPicker",
-                        "excluded": true
-                    },
-                    {
-                        "name": "SubscribeScreenRatio",
-                        "excluded": false
-                    },
-                    {
-                        "name": "UnsubscribeScreenRatio",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnSwitched",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RemoveEmptyOrientationPicker",
-                        "excluded": true
-                    },
-                    {
-                        "name": "UpdateRatioNextFrame",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
                 "className": "Azur.Playable.OrientationChanger.Resolution",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -40515,6 +40770,216 @@
                     },
                     {
                         "name": "SetLocalPosition",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Azur.PlayableTemplate.Helpers.Singleton$1",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Instance#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Instance#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Leopotam.EcsLite.EcsPool$1",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ReflectionSupportHack",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetWorld",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetId",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetComponentType",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Leopotam$EcsLite$IEcsPool$Resize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Leopotam$EcsLite$IEcsPool$GetRaw",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Leopotam$EcsLite$IEcsPool$SetRaw",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Leopotam$EcsLite$IEcsPool$AddRaw",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetRawDenseItems",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetRawDenseItemsCount",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetRawSparseItems",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetRawRecycledItems",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetRawRecycledItemsCount",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Add",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Has",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Del",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Copy",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Azur.Playable.UI.ScreenBase",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Initialize",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Show",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Hide",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ShowImmediate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "HideImmediate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Fade",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Azur.Playable.Level",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "StopLevel",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Azur.Playable.OrientationChanger.Orientations",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Instance#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OrientationPickers#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateScreenRatio",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddOrientationPicker",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RemoveOrientationPicker",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SubscribeScreenRatio",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UnsubscribeScreenRatio",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnSwitched",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RemoveEmptyOrientationPicker",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateRatioNextFrame",
                         "excluded": true
                     }
                 ]
@@ -40617,52 +41082,26 @@
                     },
                     {
                         "name": "Start",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "Show",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "Hide",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "Update",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "GenerateCash",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "DrawFps",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Azur.PlayableTemplate.Helpers.Singleton$1",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Instance#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Instance#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "init",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnDestroy",
                         "excluded": true
                     }
                 ]
@@ -40725,23 +41164,23 @@
                 "instanceMethods": [
                     {
                         "name": "StartMeasuring",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "OnFpsCalculated",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "SendAverage",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "MeasureNextPeriodOrDisable",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": false
+                        "excluded": true
                     }
                 ]
             },
@@ -40755,19 +41194,19 @@
                     },
                     {
                         "name": "Awake",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "Start",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "Update",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "GetPlatform",
-                        "excluded": false
+                        "excluded": true
                     }
                 ]
             },
@@ -41146,6 +41585,10 @@
                         "excluded": false
                     },
                     {
+                        "name": "SetColorOffsetConfig",
+                        "excluded": false
+                    },
+                    {
                         "name": "Awake",
                         "excluded": false
                     },
@@ -41174,7 +41617,15 @@
                         "excluded": false
                     },
                     {
-                        "name": "SetColorOffsetConfig",
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Rebuild",
                         "excluded": false
                     }
                 ]
@@ -41209,7 +41660,7 @@
                     },
                     {
                         "name": "NewCoilVfx#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ShowSpool",
@@ -41217,6 +41668,68 @@
                     },
                     {
                         "name": "Refresh",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyCoilScale",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayNotEnoughSpace",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayNewCoil",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickCoilAnims",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StartSpoolAnim",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickSpoolAnim",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplySpoolScale",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickNotEnoughSpace",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CaptureBaseScales",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "AzurGames.Wool.Gameplay.SpoolSpriteConfig",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "OnEnable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryGetData",
                         "excluded": false
                     }
                 ]
@@ -41227,6 +41740,38 @@
                 "instanceMethods": [
                     {
                         "name": "GetCoilPosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetCoilTransform",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Gameplay.DragonBreathConfig",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "BreathDuration#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BreathInterval#get",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Gameplay.EndScreenView",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GoToStore",
                         "excluded": false
                     }
                 ]
@@ -41241,7 +41786,7 @@
                     },
                     {
                         "name": "Unpack",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "Unpack$1",
@@ -41287,7 +41832,7 @@
                     },
                     {
                         "name": "GetEnumerator",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "ResizeSparseIndex",
@@ -41311,7 +41856,7 @@
                     },
                     {
                         "name": "Unlock",
-                        "excluded": false
+                        "excluded": true
                     }
                 ]
             },
@@ -41469,7 +42014,7 @@
                     },
                     {
                         "name": "IsEntityAliveInternal",
-                        "excluded": false
+                        "excluded": true
                     },
                     {
                         "name": "AddComponentToRawEntityInternal",
@@ -41588,6 +42133,18 @@
                         "excluded": false
                     },
                     {
+                        "name": "ApplyRopeColorOffsetConfig",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyWindZonePosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ResolveTutorialBlock",
+                        "excluded": false
+                    },
+                    {
                         "name": "BindSystems",
                         "excluded": false
                     },
@@ -41620,6 +42177,14 @@
                         "excluded": false
                     },
                     {
+                        "name": "GameEnd",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateFingerPosition",
+                        "excluded": false
+                    },
+                    {
                         "name": "ShowBootOverlay",
                         "excluded": false
                     },
@@ -41632,15 +42197,51 @@
                         "excluded": true
                     },
                     {
-                        "name": "ApplyRopeColorOffsetConfig",
+                        "name": "StartAmbientOnce",
                         "excluded": false
                     },
                     {
-                        "name": "GameEnd",
+                        "name": "TickEndScreen",
                         "excluded": false
                     },
                     {
-                        "name": "UpdateFingerPosition",
+                        "name": "UpdateDragonPathFit",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ColorExtensions",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "GetOffset",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonBreathComponent",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
                         "excluded": false
                     }
                 ]
@@ -41651,6 +42252,10 @@
                 "instanceMethods": [
                     {
                         "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PickRandomColor",
                         "excluded": false
                     },
                     {
@@ -41674,8 +42279,16 @@
                         "excluded": true
                     },
                     {
+                        "name": "BlockingBlocks#get",
+                        "excluded": false
+                    },
+                    {
                         "name": "Reset",
                         "excluded": true
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
                     },
                     {
                         "name": "OnValidate",
@@ -41690,19 +42303,15 @@
                         "excluded": false
                     },
                     {
-                        "name": "BlockingBlocks#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "PickRandomColor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
                         "name": "RandomizeColorAndApply",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RandomizeColor#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetColor",
                         "excluded": false
                     }
                 ]
@@ -41738,7 +42347,103 @@
                 ]
             },
             {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonGrowSpawnSystem.ColorSlotResult",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonHeadComponent",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
                 "className": "Playeble.Scripts.Gameplay.Dragon.DragonHeadMove",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonHeadView",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "DragonHeadAnimator#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DragonBreathObject#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DragonDeathObject#get",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonMoveAlongPathSystem.ActiveRebuke",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -41804,7 +42509,143 @@
                 ]
             },
             {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonRebukeRequestEvent",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonRebukeState",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
                 "className": "Playeble.Scripts.Gameplay.Dragon.DragonScaleColor",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonScaleMarker",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Color#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsUnwinding#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Renderer#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Reset",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnValidate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AutoBind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Setup",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetUnwinding",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetCutout",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayRemoveEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DestroyKeepingEffects",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetRemoveEffectPosition",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonScaleMarkerRef",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -41890,16 +42731,38 @@
                 ]
             },
             {
+                "className": "Playeble.Scripts.Gameplay.Dragon.EcsUtils",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "SetComponent",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
                 "className": "Playeble.Scripts.Gameplay.Dragon.GameContext",
                 "staticMethods": [],
                 "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
                     {
                         "name": "ctor",
                         "excluded": false
                     },
                     {
                         "name": "RiseGameEndAction",
-                        "excluded": true
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlaySfx",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DragonStopRemaining#get",
+                        "excluded": false
                     }
                 ]
             },
@@ -41925,7 +42788,7 @@
                     },
                     {
                         "name": "$clone",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -41982,11 +42845,11 @@
                 ]
             },
             {
-                "className": "Playeble.Scripts.Gameplay.Movements.GameBordersComponent",
+                "className": "Playeble.Scripts.Gameplay.Dragon.VariableAccelerationSettings",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
-                        "name": "getDefaultValue",
+                        "name": "EndStopDistance#get",
                         "excluded": false
                     },
                     {
@@ -41994,25 +42857,17 @@
                         "excluded": false
                     },
                     {
-                        "name": "ctor",
+                        "name": "EvaluateSpeed",
                         "excluded": false
                     },
                     {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
+                        "name": "IsInStartZone",
                         "excluded": false
                     }
                 ]
             },
             {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotAssignedBlock",
+                "className": "Playeble.Scripts.Gameplay.Movements.BlockArrivedToSlotEvent",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -42034,864 +42889,6 @@
                     {
                         "name": "$clone",
                         "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotState",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotViewRef",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSpoolColor",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSpoolData",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Selection.BlockClickedEvent",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Selection.ClickRaycastToEcsEvent",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "TryGetPointerDown",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Update",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Leopotam.EcsLite.EcsPool$1",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ReflectionSupportHack",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetWorld",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetId",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetComponentType",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Leopotam$EcsLite$IEcsPool$Resize",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Leopotam$EcsLite$IEcsPool$GetRaw",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Leopotam$EcsLite$IEcsPool$SetRaw",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Leopotam$EcsLite$IEcsPool$AddRaw",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetRawDenseItems",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetRawDenseItemsCount",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetRawSparseItems",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetRawRecycledItems",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetRawRecycledItemsCount",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Add",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Has",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Del",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Copy",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "Leopotam.EcsLite.EcsSystems",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetShared",
-                        "excluded": true
-                    },
-                    {
-                        "name": "AddWorld",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetWorld",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetAllNamedWorlds",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Add",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetAllSystems",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Destroy",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonEventCleanupSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonGrowSpawnSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ApplyTransform",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ApplyColorOffset",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetTransformSafe",
-                        "excluded": false
-                    },
-                    {
-                        "name": "InstantiateSafe",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetComponent",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TrySpawnBodySegment",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TrySpawnTailSegment",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetColorSlot",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetupScaleMarker",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonMoveAlongPathSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ApplyTransform",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EvaluateRebukeShift",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ReadAndQueueRebukeEvents",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TickActiveRebukesAndGetHeadDelta",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetTotalAppliedShift",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetBodyCompensation",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetRebukeDuration",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonSpawnInitSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "GetTransformSafe",
-                        "excluded": false
-                    },
-                    {
-                        "name": "InstantiateSafe",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ApplyColorOffset",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Movements.ComputeGameBordersInitSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.AssignReelToFirstEmptySlotSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FindSlotEntityByIndex",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotsInitSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotSyncViewSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "UpdateVisualSelection",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetDragonHeadPosition",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Selection.BlockClickEventCleanupSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "UnityEngine.TextCore.LowLevel.FontEngine",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetInstance",
-                        "excluded": true
-                    },
-                    {
-                        "name": "InitializeFontEngine",
-                        "excluded": true
-                    },
-                    {
-                        "name": "DestroyFontEngine",
-                        "excluded": true
-                    },
-                    {
-                        "name": "SendCancellationRequest",
-                        "excluded": true
-                    },
-                    {
-                        "name": "LoadFontFace$2",
-                        "excluded": true
-                    },
-                    {
-                        "name": "LoadFontFace$3",
-                        "excluded": true
-                    },
-                    {
-                        "name": "LoadFontFace",
-                        "excluded": true
-                    },
-                    {
-                        "name": "LoadFontFace$1",
-                        "excluded": true
-                    },
-                    {
-                        "name": "LoadFontFace$4",
-                        "excluded": true
-                    },
-                    {
-                        "name": "LoadFontFace$5",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetFaceSize",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetFaceInfo",
-                        "excluded": true
-                    },
-                    {
-                        "name": "LoadGlyph",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TryGetGlyphWithUnicodeValue",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TryGetGlyphWithIndexValue",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TryPackGlyphInAtlas",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TryPackGlyphsInAtlas",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RenderGlyphToTexture",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RenderGlyphsToTexture$1",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RenderGlyphsToTexture",
-                        "excluded": true
-                    },
-                    {
-                        "name": "RenderGlyphsToSharedTexture",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TryAddGlyphToTexture",
-                        "excluded": true
-                    },
-                    {
-                        "name": "TryAddGlyphsToTexture",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetGlyphPairAdjustmentTable",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetGlyphPairAdjustmentRecords",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetGlyphPairAdjustmentRecords$1",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GetGlyphIndex",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ResetAtlasTexture",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": true
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor2",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "UnityEngine.UI.LayoutElement",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "minWidth#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "minWidth#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "minHeight#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "minHeight#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "preferredWidth#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "preferredWidth#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "preferredHeight#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "preferredHeight#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "flexibleWidth#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "flexibleWidth#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "flexibleHeight#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "flexibleHeight#set",
-                        "excluded": true
-                    },
-                    {
-                        "name": "layoutPriority#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ignoreLayout#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "ignoreLayout#set",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnEnable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDisable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnDidApplyAnimationProperties",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnTransformParentChanged",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CalculateLayoutInputHorizontal",
-                        "excluded": true
-                    },
-                    {
-                        "name": "CalculateLayoutInputVertical",
-                        "excluded": true
-                    },
-                    {
-                        "name": "SetDirty",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "TMPro.GlyphPairKey",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$ctor2",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": true
                     }
                 ]
             },
@@ -43016,51 +43013,11 @@
                 ]
             },
             {
-                "className": "Playeble.Scripts.Gameplay.Movements.BlockPathMoveSystem",
+                "className": "Playeble.Scripts.Gameplay.Movements.GameBordersComponent",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
-                        "name": "TryGetSlotTarget",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BuildPath",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AddPoint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RotateToDisplacement",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ContainsXZ",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetBoundaryPoint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetAxisAlignedDisplacement",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetDirectDisplacement",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetPoint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetPoint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "MoveTowardsPoint",
+                        "name": "getDefaultValue",
                         "excluded": false
                     },
                     {
@@ -43072,91 +43029,15 @@
                         "excluded": false
                     },
                     {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    },
-                    {
-                        "name": "MoveToSlot",
-                        "excluded": false
-                    },
-                    {
-                        "name": "IsIntersectingAnyBlock",
-                        "excluded": false
-                    },
-                    {
-                        "name": "RotateToTargetXZ",
+                        "name": "getHashCode",
                         "excluded": true
                     },
                     {
-                        "name": "AabbIntersects",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Movements.BlocksInitSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "ctor",
-                        "excluded": false
+                        "name": "equals",
+                        "excluded": true
                     },
                     {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AddComponent",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Movements.StartBlockMoveOnClickSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "GetAssignedSlotIndex",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FindBlockEntity",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetBoundaryPoint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetBoundaryDistance",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetForwardBlockerOrBoundary",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FindFirstEmptySlotEntity",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TryGetCollisionPointXZ",
+                        "name": "$clone",
                         "excluded": false
                     }
                 ]
@@ -43192,7 +43073,7 @@
                 ]
             },
             {
-                "className": "Playeble.Scripts.Gameplay.Movements.BlockArrivedToSlotEvent",
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotAssignedBlock",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
@@ -43218,36 +43099,12 @@
                 ]
             },
             {
-                "className": "AzurGames.Wool.Gameplay.SpoolSpriteConfig",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "OnEnable",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TryGetData",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ColorExtensions",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "GetOffset",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonGrowSpawnSystem.ColorSlotResult",
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotState",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
                         "name": "getDefaultValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -43277,6 +43134,110 @@
                     },
                     {
                         "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotViewRef",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSpoolColor",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSpoolData",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelWindState",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
                         "excluded": false
                     },
                     {
@@ -43334,53 +43295,15 @@
                 ]
             },
             {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonScaleMarker",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Color#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "IsUnwinding#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Reset",
-                        "excluded": true
-                    },
-                    {
-                        "name": "OnValidate",
-                        "excluded": true
-                    },
-                    {
-                        "name": "AutoBind",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Setup",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetUnwinding",
-                        "excluded": false
-                    },
-                    {
-                        "name": "SetCutout",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonScaleMarkerRef",
+                "className": "Playeble.Scripts.Gameplay.Selection.BlockClickedEvent",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
                         "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
                         "excluded": false
                     },
                     {
@@ -43402,45 +43325,57 @@
                 ]
             },
             {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelWindState",
+                "className": "Playeble.Scripts.Gameplay.Selection.ClickRaycastToEcsEvent",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
-                        "name": "getDefaultValue",
+                        "name": "TryGetPointerDown",
                         "excluded": false
                     },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelWindSystem",
-                "staticMethods": [],
-                "instanceMethods": [
                     {
                         "name": "init",
                         "excluded": false
                     },
                     {
-                        "name": "$ctor1",
+                        "name": "Awake",
                         "excluded": false
                     },
                     {
+                        "name": "Update",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Leopotam.EcsLite.EcsSystems",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
                         "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetShared",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AddWorld",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetWorld",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetAllNamedWorlds",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Add",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetAllSystems",
                         "excluded": true
                     },
                     {
@@ -43452,298 +43387,8 @@
                         "excluded": false
                     },
                     {
-                        "name": "GetMarkerByEntity",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FindBestTargetEntity",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EnsureWindState",
-                        "excluded": false
-                    },
-                    {
-                        "name": "GetBodyIndexByEntity",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonMoveAlongPathSystem.ActiveRebuke",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
+                        "name": "Destroy",
                         "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonRebukeRequestEvent",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonRebukeState",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.VariableAccelerationSettings",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "AccelerationUntilDistance#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "AccelerationMultiplier#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DecelerationRemainingDistance#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DecelerationMultiplier#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "EndStopDistance#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OnValidate",
-                        "excluded": true
-                    },
-                    {
-                        "name": "EvaluateSpeed",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonVariableAccelerationSystem",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "GetPathLengthSafe",
-                        "excluded": false
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Run",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Gameplay.DragonBreathConfig",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "BreathDuration#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "BreathInterval#get",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Leopotam.EcsLite.EcsFilter.Enumerator",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Current#get",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$ctor1",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": true
-                    },
-                    {
-                        "name": "MoveNext",
-                        "excluded": true
-                    },
-                    {
-                        "name": "Dispose",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonBreathComponent",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonHeadComponent",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "getDefaultValue",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ctor",
-                        "excluded": false
-                    },
-                    {
-                        "name": "getHashCode",
-                        "excluded": true
-                    },
-                    {
-                        "name": "equals",
-                        "excluded": true
-                    },
-                    {
-                        "name": "$clone",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.DragonHeadView",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "DragonHeadAnimator#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DragonBreathObject#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "DragonDeathObject#get",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.Dragon.EcsUtils",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "SetComponent",
-                        "excluded": false
                     }
                 ]
             },
@@ -43762,31 +43407,23 @@
                     {
                         "name": "Run",
                         "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsInStartZone",
+                        "excluded": false
                     }
                 ]
             },
             {
-                "className": "UnityEngine.AnimatorTransitionInfo",
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonEventCleanupSystem",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
                         "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FromAlpha#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ToAlpha#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Complete#get",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Pending#get",
                         "excluded": false
                     },
                     {
@@ -43795,39 +43432,15 @@
                     },
                     {
                         "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
                         "excluded": false
                     },
                     {
-                        "name": "AddTime",
+                        "name": "Run",
                         "excluded": false
-                    },
-                    {
-                        "name": "IsName",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "UnityEngine.AnimatorTransitionInfo.NoTransitionInfo",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "IsName",
-                        "excluded": true
-                    }
-                ]
-            },
-            {
-                "className": "Gameplay.EndScreenView",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Awake",
-                        "excluded": true
-                    },
-                    {
-                        "name": "GoToStore",
-                        "excluded": true
                     }
                 ]
             },
@@ -43862,6 +43475,1534 @@
                     {
                         "name": "HasAnyBodyPart",
                         "excluded": true
+                    },
+                    {
+                        "name": "KillDragon",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonGrowSpawnSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyTransform",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetColorSlot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetupScaleMarker",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyColorOffset",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetTransformSafe",
+                        "excluded": false
+                    },
+                    {
+                        "name": "InstantiateSafe",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetComponent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TrySpawnBodySegment",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TrySpawnTailSegment",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonMoveAlongPathSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "EvaluateRebukeShift",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyTransform",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ReadAndQueueRebukeEvents",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickActiveRebukesAndGetHeadDelta",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetTotalAppliedShift",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetBodyCompensation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetRebukeDuration",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsBehindRemoved",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BakeFinishedRebukes",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WriteSpawnProgress",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonSpawnInitSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "GetTransformSafe",
+                        "excluded": false
+                    },
+                    {
+                        "name": "InstantiateSafe",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyColorOffset",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonVariableAccelerationSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "GetPathLengthSafe",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CountAliveBlocks",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Movements.BlockPathMoveSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "TryGetSlotTarget",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildPath",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RotateToDisplacement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RotateToTargetXZ",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ContainsXZ",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetBoundaryPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetAxisAlignedDisplacement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetDirectDisplacement",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MoveTowardsPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MoveToSlot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SpawnCollisionEffect",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetContactPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetReboundStep",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StartNudge",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickNudges",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Movements.BlocksInitSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "AddComponent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Movements.ComputeGameBordersInitSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Movements.StartBlockMoveOnClickSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "FindFirstEmptySlotEntity",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetAssignedSlotIndex",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindBlockEntity",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetBoundaryDistance",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryGetCollisionPointXZ",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetBoundaryPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetForwardBlockerOrBoundary",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WithRebound",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayNoSlotFeedback",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.AssignReelToFirstEmptySlotSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindSlotEntityByIndex",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotsInitSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelSlotSyncViewSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "UpdateVisualSelection",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetDragonHeadPosition",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.ReelWindSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsHorizontallyVisible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetMarkerByEntity",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindBestTargetEntity",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetBodyIndexByEntity",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsureWindState",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RequestDragonPull",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Selection.BlockClickEventCleanupSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "AzurGames.Wool.Gameplay.SlotView.CoilAnim",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Audio.GameAudio",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "PickClip",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetEntry",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EnsurePool",
+                        "excluded": false
+                    },
+                    {
+                        "name": "NextSource",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Audio.SfxEntry",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.BlockColorPainter",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Paint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildTargetCounts",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyColors",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CollectCandidates",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.BlockColorSettings",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonColorGenerator",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Generate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BuildBoxSegments",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShiftRareColors",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyOddSplits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyEvenSplits",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsUnobstructed",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CalculateMoves",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CollectBlockers",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ContainsBlock",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SizeBit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CanInsert",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Weight",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CountColors",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SplitOdd",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SplitEven",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LogSegments",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonColorGenerator.BoxEntry",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonColorGenerator.Rarity",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Average#get",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonColorGenerator.Segment",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonColorSettings",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetEven",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.EvenSplitPreset",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.IntRange",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Contains",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.OddSplitSection",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.HermiteCurve",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "EvaluateSegment",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Evaluate",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.HermiteKey",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Kitten.KittenView",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CreateImage",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetCamera",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetupHealth",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetHealth",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetMood",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowBubble",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CreateBubble",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateBubbleTransform",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateHealthTransform",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayHeartBreak",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AlignRig",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Movements.BlockPathMoveSystem.Nudge",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.AutoWinSystem.AutoUnwind",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Kitten.KittenSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.ReelSlots.AutoWinSystem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HasBlocksOnField",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HasBusySlot",
+                        "excluded": true
+                    },
+                    {
+                        "name": "StartRemainingBodies",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TickUnwinding",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetDuration",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RequestDragonPull",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "TMPro.TextMeshPro",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "sortingLayerID#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "sortingLayerID#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "sortingOrder#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "sortingOrder#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autoSizeTextContainer#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "autoSizeTextContainer#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "textContainer#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "transform$2#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "renderer#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "mesh#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "meshFilter#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "maskType#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "maskType#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMask",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMask$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMask$2",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetVerticesDirty",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetLayoutDirty",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMaterialDirty",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetAllDirty",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Rebuild",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateMaterial",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateMeshPadding",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ForceMeshUpdate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTextInfo",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ClearMesh$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateGeometry$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateVertexData$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateVertexData",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateFontAsset",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CalculateLayoutInputHorizontal",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CalculateLayoutInputVertical",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnAfterDeserialize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnEnable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDisable",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDestroy",
+                        "excluded": true
+                    },
+                    {
+                        "name": "LoadFontAsset",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateEnvMapMatrix",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMaskCoordinates",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMaskCoordinates$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "EnableMasking",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DisableMasking",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateMask",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMaterial",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetMaterials",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetSharedMaterial",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetSharedMaterials",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetSharedMaterials",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetOutlineThickness",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetFaceColor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetOutlineColor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CreateMaterialInstance$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetShaderDepth",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetCulling",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetPerspectiveCorrection",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetArraySizes",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ComputeMarginSize",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnDidApplyAnimationProperties",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnTransformParentChanged",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnRectTransformDimensionsChange",
+                        "excluded": true
+                    },
+                    {
+                        "name": "InternalUpdate",
+                        "excluded": true
+                    },
+                    {
+                        "name": "OnPreRenderObject",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GenerateTextMesh",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetTextContainerLocalCorners",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetMeshFilters",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetActiveSubMeshes",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetActiveSubTextObjectRenderers",
+                        "excluded": true
+                    },
+                    {
+                        "name": "DestroySubMeshObjects",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateSubMeshSortingLayerID",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateSubMeshSortingOrder",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetCompoundBounds",
+                        "excluded": true
+                    },
+                    {
+                        "name": "UpdateSDFScale",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.LunaStretchParticleFix",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Same",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LateUpdate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.LunaParticleCustomData",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonBreathView",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
+                    },
+                    {
+                        "name": "StopBreath",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayBreath",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Playeble.Scripts.Gameplay.Dragon.DragonPathUiFitter",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Create",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindTrack",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AddFollower",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Refit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FitIfScreenChanged",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Fit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "GetTrackScaleRelativeToAuthored",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryUpdateAnchorOnPathPlane",
+                        "excluded": false
                     }
                 ]
             }

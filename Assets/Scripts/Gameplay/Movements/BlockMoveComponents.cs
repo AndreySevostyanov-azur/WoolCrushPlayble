@@ -36,6 +36,9 @@ namespace Playeble.Scripts.Gameplay.Movements
         public Vector3 P5;
 
         public Vector3 CachedBlockerPoint;
+        public DragonColorBlock ReboundBlocker;
+        public float ReboundTotal;
+        public float ReboundTraveled;
     }
 }
 

@@ -4922,9 +4922,9 @@ MonoBehaviour:
   - {fileID: 1847598803}
   _spoolSpriteConfig: {fileID: 11400000, guid: 872599ed1276b6e4b9b33c5623a9a566, type: 2}
   _ropeColorOffsetConfig: {fileID: 11400000, guid: 9559f846709527546ad691e037fb78da, type: 2}
-  _windSecondsPerScale: 0.35
+  _windSecondsPerScale: 0.3
   _dragonRebukeDuration: 0.08
-  _blockMoveSpeed: 16
+  _blockMoveSpeed: 26
 --- !u!4 &1035242434
 Transform:
   m_ObjectHideFlags: 0

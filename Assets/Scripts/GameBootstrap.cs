@@ -27,11 +27,13 @@ namespace Playeble.Scripts
         [SerializeField] private GameObject _startScreen;
         [SerializeField] private EndScreenView _endScreenView;
         [SerializeField] private AudioSource _ambient;
+        private bool _dragonEntrancePlayed;
 
         [Header("Зона смотки")]
         [LunaPlaygroundField("Зона смотки %", 0, "Игровое поле")]
         [Range(0f, 100f)]
-        [SerializeField] private float _windZonePercent = 50f;
+        [Tooltip("Чешуйка сматывается, только если её центр ниже этой доли высоты экрана (WoolCrush NoBoostThreshold Basic 1 = 89)")]
+        [SerializeField] private float _windZonePercent = 89f;
         [SerializeField] private RectTransform _windZoneLine;
 
         [Header("Эффект коллизии блоков")]
@@ -43,6 +45,8 @@ namespace Playeble.Scripts
         
         [Header("Dragon (LeoECSLite)")] [SerializeField]
         private CinemachinePath _dragonPath;
+        [Tooltip("UI image of the track the dragon path was drawn over (LevelField). Empty = found by name.")]
+        [SerializeField] private RectTransform _dragonTrack;
         
         [SerializeField] private Transform _dragonRoot;
         [SerializeField] private DragonHeadView _dragonHeadPrefab;
@@ -64,6 +68,10 @@ namespace Playeble.Scripts
         [Header("Blocks (source of turns/colors)")] [SerializeField]
         private DragonColorBlock[] _blocks;
 
+        [Header("Генерация цветов (WoolCrush, пресеты уровня Basic_1)")]
+        [SerializeField] private BlockColorSettings _blockColors = new BlockColorSettings();
+        [SerializeField] private DragonColorSettings _dragonColors = new DragonColorSettings();
+
         [Header("Field borders")] [Min(0f)] [SerializeField]
         private float _fieldBordersOffset = 0f;
 
@@ -73,10 +81,33 @@ namespace Playeble.Scripts
         [SerializeField] private SpoolSpriteConfig _spoolSpriteConfig;
         [SerializeField] private RopeColorOffsetConfig _ropeColorOffsetConfig;
         [Min(0.01f)] [SerializeField] private float _windSecondsPerScale = 0.35f;
+        [Tooltip("Время смотки одной чешуйки, когда блоков на поле не осталось (WoolCrush BoostedUnwindDuration)")]
+        [Min(0.01f)] [SerializeField] private float _boostedWindSecondsPerScale = 0.2f;
+
+        [Header("Kitten")]
+        [Tooltip("Котёнок в конце пути. Пусто — ищется в сцене; если его нет, проигрыш сразу при достижении конца")]
+        [SerializeField] private Playeble.Scripts.Gameplay.Kitten.KittenView _kitten;
+        [Tooltip("Пауза перед экраном конца, чтобы была видна реакция котёнка")]
+        [Min(0f)] [SerializeField] private float _endScreenDelay = 1f;
         [Min(0.01f)] [SerializeField] private float _dragonRebukeDuration = 0.08f;
 
         [Header("Blocks movement")] [Min(0f)] [SerializeField]
-        private float _blockMoveSpeed = 8f;
+        private float _blockMoveSpeed = 26f;
+
+        [Header("Feel (кривые из WoolCrush)")]
+        [SerializeField] private HermiteCurve _dragonPullCurve = new HermiteCurve(new[]
+        {
+            new HermiteKey(0.43611145f, -0.004760742f, 0f),
+            new HermiteKey(1f, 1f, 2f)
+        });
+
+        [SerializeField] private HermiteCurve _blockReboundCurve = new HermiteCurve(new[]
+        {
+            new HermiteKey(0f, -0.0023498535f, 0.1123518f),
+            new HermiteKey(1f, 1f, -2.5471685f)
+        });
+
+        [SerializeField] private Vector2 _blockReboundSpeedMultiplier = new Vector2(1f, 10f);
 
         public bool IsPaused { get; set; }
         private bool IsActive { get; set; }
@@ -88,6 +119,8 @@ namespace Playeble.Scripts
         private float _time;
         private bool _alreadyPaused;
         private bool _gameFinished;
+        private Playeble.Scripts.Gameplay.Dragon.DragonPathUiFitter _dragonPathFitter;
+        private float _endScreenTimer = -1f;
         private Vector3 _fingerStartPosition;
         private Vector2 _fingerStartAnchoredPosition;
         private RectTransform _clickHandRect;
@@ -187,6 +220,7 @@ namespace Playeble.Scripts
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonVariableAccelerationSystem>(BindType.Game);
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonMoveAlongPathSystem>(BindType.Game);
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonGrowSpawnSystem>(BindType.Game);
+            BindSystem<Playeble.Scripts.Gameplay.Kitten.KittenSystem>(BindType.Game);
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonGameEndSystem>(BindType.Game);
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonEventCleanupSystem>(BindType.Game);
             BindSystem<ReelSlotsInitSystem>(BindType.Game);
@@ -194,6 +228,7 @@ namespace Playeble.Scripts
             BindSystem<BlockPathMoveSystem>(BindType.Game);
             BindSystem<AssignReelToFirstEmptySlotSystem>(BindType.Game);
             BindSystem<DragonAnimationSystem>(BindType.Game);
+            BindSystem<AutoWinSystem>(BindType.Game);
             BindSystem<ReelWindSystem>(BindType.Game);
             BindSystem<ReelSlotSyncViewSystem>(BindType.Game);
             BindSystem<BlockClickEventCleanupSystem>(BindType.Game);
@@ -262,7 +297,39 @@ namespace Playeble.Scripts
             SetupLevel();
 
             var scaleColors = _dragonScaleColors;
+            List<GameContext.DragonScaleColorSlot> generatedSlots = null;
+            var generatedTurns = 0;
             if (_blocks != null && _blocks.Length > 0)
+            {
+                var tutorialBlock = ResolveTutorialBlock();
+
+                // WoolCrush BoxPainterSystem: цвета блоков (переопределяют случайный цвет из Awake).
+                if (_blockColors != null && _blockColors.Enabled)
+                {
+                    BlockColorPainter.Paint(_blocks, _blockColors);
+                }
+
+                // WoolCrush DragonPainterSystem: порядок цветов дракона по симуляции разбора поля.
+                if (_dragonColors != null && _dragonColors.Enabled)
+                {
+                    generatedSlots = DragonColorGenerator.Generate(_blocks, tutorialBlock, _dragonColors, out generatedTurns);
+                }
+            }
+
+            if (generatedSlots != null)
+            {
+                for (var i = 0; i < _blocks.Length; i++)
+                {
+                    if (_blocks[i] != null)
+                    {
+                        _blocks[i].ApplyVisual();
+                    }
+                }
+
+                _dragonBodySegmentsCount = Mathf.Max(0, generatedTurns);
+                scaleColors = generatedSlots.ToArray();
+            }
+            else if (_blocks != null && _blocks.Length > 0)
             {
                 var tutorialBlock = ResolveTutorialBlock();
 
@@ -362,9 +429,30 @@ namespace Playeble.Scripts
                 _windZoneLine,
                 _blockCollisionEffectPrefab,
                 _blockCollisionEffectLifetime,
-                _blockCollisionEffectOffset);
+                _blockCollisionEffectOffset,
+                _dragonPullCurve,
+                _blockReboundCurve,
+                _blockReboundSpeedMultiplier,
+                _ambient != null ? _ambient.GetComponent<Playeble.Scripts.Gameplay.Audio.GameAudio>() : null);
 
             _gameContext.GameEnd += GameEnd;
+            _gameContext.BoostedWindSecondsPerScale = _boostedWindSecondsPerScale;
+            _gameContext.WindZoneHeight01 = Mathf.Clamp01(_windZonePercent / 100f);
+            _gameContext.Kitten = _kitten != null
+                ? _kitten
+                : FindObjectOfType<Playeble.Scripts.Gameplay.Kitten.KittenView>();
+
+            // WoolCrush SplineRebuilder: fit the path (and the kitten at its end) to the track image for this screen.
+            _dragonPathFitter = Playeble.Scripts.Gameplay.Dragon.DragonPathUiFitter.Create(_dragonPath, _dragonTrack, _worldCamera);
+            if (_dragonPathFitter != null)
+            {
+                if (_gameContext.Kitten != null)
+                {
+                    _dragonPathFitter.AddFollower(_gameContext.Kitten.transform);
+                }
+
+                _dragonPathFitter.Refit();
+            }
             
             var configGame = new EcsWorld.Config
             {
@@ -422,11 +510,15 @@ namespace Playeble.Scripts
 
         public void Update()
         {
-            if(_gameFinished)
+            if (_gameFinished)
+            {
+                TickEndScreen();
                 return;
+            }
             
             UpdateFingerPosition();
-            
+            UpdateDragonPathFit();
+
             if (!IsPaused)
             {
                 if (IsActive)
@@ -445,31 +537,76 @@ namespace Playeble.Scripts
             
             if (Input.touchCount > 0)
             {
-                if (!_ambient.isPlaying)
-                {
-                    _ambient.Play();
-                }
+                StartAmbientOnce();
                 IsPaused = false;
                 _startScreen.gameObject.SetActive(false);
                 _alreadyPaused = true;
             }
             if (Input.GetMouseButtonDown(0))
             {
-                if (!_ambient.isPlaying)
-                {
-                    _ambient.Play();
-                }
+                StartAmbientOnce();
                 IsPaused = false;
                 _startScreen.gameObject.SetActive(false);
                 _alreadyPaused = true;
             }
         }
 
+        private void UpdateDragonPathFit()
+        {
+            if (_dragonPathFitter == null)
+            {
+                return;
+            }
+
+            // The canvas can settle or be resized by the ad container at any time: re-fit whenever the measured
+            // canvas scale or the track anchor changed.
+            _dragonPathFitter.FitIfChanged();
+        }
+
+        private void StartAmbientOnce()
+        {
+            if (_ambient == null || _ambient.isPlaying)
+            {
+                return;
+            }
+
+            _ambient.Play();
+
+            // В WoolCrush звук появления дракона идёт на старте уровня.
+            // В плейбле звук возможен только после первого тапа, поэтому здесь.
+            if (!_dragonEntrancePlayed && _gameContext != null)
+            {
+                _dragonEntrancePlayed = true;
+                _gameContext.PlaySfx(Playeble.Scripts.Gameplay.Audio.SfxType.DragonEntrance);
+            }
+        }
+
         private void GameEnd()
         {
-            _endScreenView.gameObject.SetActive(true);
+            if (_ambient != null)
+            {
+                _ambient.Stop();
+            }
+
             IsPaused = true;
             _gameFinished = true;
+            _endScreenTimer = _endScreenDelay;
+            TickEndScreen();
+        }
+
+        private void TickEndScreen()
+        {
+            if (_endScreenTimer < 0f)
+            {
+                return;
+            }
+
+            _endScreenTimer -= Time.deltaTime;
+            if (_endScreenTimer <= 0f || _endScreenDelay <= 0f)
+            {
+                _endScreenTimer = -1f;
+                _endScreenView.gameObject.SetActive(true);
+            }
         }
 
         private void UpdateFingerPosition()

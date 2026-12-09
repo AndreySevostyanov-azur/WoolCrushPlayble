@@ -127,16 +127,24 @@ namespace Playeble.Scripts.Gameplay.Movements
 
                     case BlockMoveType.ToBlocker:
                         var prevPosBlocker = pos;
-                        pos = MoveTowardsPoint(pos, move.CachedBlockerPoint, stepDistance, epsilon);
+                        pos = MoveTowardsPoint(pos, move.CachedBlockerPoint, GetReboundStep(move, speed, dt), epsilon);
+                        move.ReboundTraveled += Vector3.Distance(prevPosBlocker, pos);
                         tr.position = pos;
 
-                        var reachedBlockerPoint = Vector3.Distance(pos, move.CachedBlockerPoint) <= epsilon;
-                        var impact = TryGetCollisionImpact(view);
-                        if (reachedBlockerPoint || impact.Hit)
+                        // Точка блокера = касание поверхности, поэтому удар
+                        // засчитываем по её достижению. Collider.bounds здесь не
+                        // годится: при m_AutoSyncTransforms = 0 они отстают до
+                        // шага физики, и на скорости x10 касание пропускалось.
+                        if (Vector3.Distance(pos, move.CachedBlockerPoint) <= epsilon)
                         {
-                            if (impact.Hit)
+                            if (move.ReboundBlocker != null)
                             {
-                                SpawnCollisionEffect(impact.Point);
+                                SpawnCollisionEffect(GetContactPoint(move.ReboundBlocker, pos));
+                                StartNudge(move.ReboundBlocker, tr.forward);
+                                if (_ctx != null)
+                                {
+                                    _ctx.PlaySfx(Playeble.Scripts.Gameplay.Audio.SfxType.BlocksCollision);
+                                }
                             }
 
                             move.MoveType = BlockMoveType.ToOrigin;
@@ -145,7 +153,8 @@ namespace Playeble.Scripts.Gameplay.Movements
 
                     case BlockMoveType.ToOrigin:
                         var prevPosOrigin = pos;
-                        pos = MoveTowardsPoint(pos, view.OriginPosition, stepDistance, epsilon);
+                        pos = MoveTowardsPoint(pos, view.OriginPosition, GetReboundStep(move, speed, dt), epsilon);
+                        move.ReboundTraveled += Vector3.Distance(prevPosOrigin, pos);
                         tr.position = pos;
                         if (Vector3.Distance(pos, view.OriginPosition) <= epsilon)
                         {
@@ -153,6 +162,9 @@ namespace Playeble.Scripts.Gameplay.Movements
                             move.MoveType = BlockMoveType.None;
                             move.PathCount = 0;
                             move.PathIndex = 0;
+                            move.ReboundBlocker = null;
+                            move.ReboundTotal = 0f;
+                            move.ReboundTraveled = 0f;
                         }
                         break;
                 }
@@ -176,6 +188,8 @@ namespace Playeble.Scripts.Gameplay.Movements
                 moveDense[moveIdx] = move;
                 viewDense[viewIdx] = view;
             }
+
+            TickNudges(dt);
 
             for (var i = 0; i < _entitiesToDelete.Count; i++)
             {
@@ -605,56 +619,108 @@ namespace Playeble.Scripts.Gameplay.Movements
             return position + delta / dist * step;
         }
 
-        private struct CollisionImpactResult
+        private struct Nudge
         {
-            public bool Hit;
-            public Vector3 Point;
+            public Transform Transform;
+            public Vector3 Origin;
+            public Vector3 Offset;
+            public Vector3 Applied;
+            public float Elapsed;
         }
 
-        private CollisionImpactResult TryGetCollisionImpact(BlockViewRef self)
+        private const float NudgeDistance = 0.2f;
+        private const float NudgeDuration = 0.1f;
+        private readonly List<Nudge> _nudges = new List<Nudge>(8);
+
+        private float GetReboundStep(BlockMoveData move, float baseSpeed, float dt)
         {
-            var result = new CollisionImpactResult { Hit = false, Point = Vector3.zero };
-
-            if (self.Collider == null)
+            var curve = _ctx != null ? _ctx.BlockReboundCurve : null;
+            if (curve == null || move.ReboundTotal <= 0.0001f)
             {
-                return result;
+                return baseSpeed * dt;
             }
 
-            var a = self.Collider.bounds;
-            var blockers = self.Block != null ? self.Block.BlockingBlocks : null;
-            if (blockers == null || blockers.Length == 0)
+            var progress = Mathf.Clamp01(move.ReboundTraveled / move.ReboundTotal);
+            var range = _ctx.BlockReboundSpeedMultiplier;
+            var multiplier = range.x + (range.y - range.x) * curve.Evaluate(progress);
+            return baseSpeed * Mathf.Max(0f, multiplier) * dt;
+        }
+
+        private void StartNudge(DragonColorBlock blocker, Vector3 direction)
+        {
+            if (blocker == null)
             {
-                return result;
+                return;
             }
 
-            for (var i = 0; i < blockers.Length; i++)
+            var tr = blocker.transform;
+            var origin = tr.position;
+            for (var i = _nudges.Count - 1; i >= 0; i--)
             {
-                var other = blockers[i];
-                if (other == null)
+                if (_nudges[i].Transform == tr)
                 {
+                    origin = _nudges[i].Origin;
+                    tr.position = origin;
+                    _nudges.RemoveAt(i);
+                }
+            }
+
+            var dirXZ = new Vector3(direction.x, 0f, direction.z);
+            if (dirXZ.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+            _nudges.Add(new Nudge
+            {
+                Transform = tr,
+                Origin = origin,
+                Offset = dirXZ.normalized * NudgeDistance,
+                Applied = Vector3.zero,
+                Elapsed = 0f
+            });
+        }
+
+        private void TickNudges(float dt)
+        {
+            for (var i = _nudges.Count - 1; i >= 0; i--)
+            {
+                var nudge = _nudges[i];
+                var tr = nudge.Transform;
+                if (tr == null || (tr.position - (nudge.Origin + nudge.Applied)).sqrMagnitude > 0.000001f)
+                {
+                    _nudges.RemoveAt(i);
                     continue;
                 }
 
-                var col = other.GetComponentInChildren<Collider>(true);
-                if (col == null)
+                nudge.Elapsed += dt;
+                var t = Mathf.Clamp01(nudge.Elapsed / NudgeDuration);
+                if (t >= 1f)
                 {
+                    tr.position = nudge.Origin;
+                    _nudges.RemoveAt(i);
                     continue;
                 }
 
-                var b = col.bounds;
-                if (AabbIntersects(a, b))
-                {
-                    // Точка контакта между двумя блоками (середина взаимных
-                    // ближайших точек), чтобы эффект был ровно на месте удара.
-                    var pA = b.ClosestPoint(a.center);
-                    var pB = a.ClosestPoint(b.center);
-                    result.Point = (pA + pB) * 0.5f;
-                    result.Hit = true;
-                    return result;
-                }
+                var punch = 1f - Mathf.Abs(2f * t - 1f);
+                punch = punch * punch * (3f - 2f * punch);
+                nudge.Applied = nudge.Offset * punch;
+                tr.position = nudge.Origin + nudge.Applied;
+                _nudges[i] = nudge;
+            }
+        }
+
+        private static Vector3 GetContactPoint(DragonColorBlock blocker, Vector3 position)
+        {
+            var col = blocker.GetComponentInChildren<Collider>(true);
+            if (col == null)
+            {
+                return (position + blocker.transform.position) * 0.5f;
             }
 
-            return result;
+            // Блокер стоит на месте, его bounds актуальны: ближайшая к блоку
+            // точка его поверхности и есть место удара.
+            return col.bounds.ClosestPoint(position);
         }
 
         private void SpawnCollisionEffect(Vector3 impactPoint)
@@ -674,23 +740,6 @@ namespace Playeble.Scripts.Gameplay.Movements
             {
                 Object.Destroy(go, lifetime);
             }
-        }
-
-        private static bool AabbIntersects(Bounds a, Bounds b)
-        {
-            var aMin = a.min;
-            var aMax = a.max;
-            var bMin = b.min;
-            var bMax = b.max;
-
-            if (aMax.x < bMin.x) return false;
-            if (aMin.x > bMax.x) return false;
-            if (aMax.y < bMin.y) return false;
-            if (aMin.y > bMax.y) return false;
-            if (aMax.z < bMin.z) return false;
-            if (aMin.z > bMax.z) return false;
-
-            return true;
         }
     }
 }

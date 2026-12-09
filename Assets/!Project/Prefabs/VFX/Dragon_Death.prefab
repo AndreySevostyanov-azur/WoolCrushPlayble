@@ -4848,6 +4848,7 @@ GameObject:
   - component: {fileID: 7053918238716848206}
   - component: {fileID: 2804584568930764395}
   - component: {fileID: 1756991029222806226}
+  - component: {fileID: 5986806958765558646}
   m_Layer: 10
   m_Name: Sparks
   m_TagString: Untagged
@@ -14579,6 +14580,7 @@ GameObject:
   - component: {fileID: 6777556932925417486}
   - component: {fileID: 328820056706722542}
   - component: {fileID: 6368840641089169611}
+  - component: {fileID: 5757465688201702561}
   m_Layer: 10
   m_Name: SlamLinger
   m_TagString: Untagged
@@ -19415,6 +19417,7 @@ GameObject:
   - component: {fileID: 5288959121513314075}
   - component: {fileID: 7085558065873279421}
   - component: {fileID: 7429732402808578454}
+  - component: {fileID: 6409559013697159621}
   m_Layer: 10
   m_Name: SlamWave
   m_TagString: Untagged
@@ -24199,3 +24202,45 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &5986806958765558646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4389574660156604721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0.2185
+  _custom2: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &5757465688201702561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853748751041570459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0.75
+  _custom2: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &6409559013697159621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5657995886385380908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0.2812
+  _custom2: {r: 0, g: 0, b: 0, a: 0}

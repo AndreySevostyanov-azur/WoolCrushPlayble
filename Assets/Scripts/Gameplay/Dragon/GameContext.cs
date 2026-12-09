@@ -4,6 +4,8 @@ using AzurGames.Wool.Gameplay;
 using Gameplay;
 using UnityEngine;
 using Playeble.Scripts.Gameplay;
+using Playeble.Scripts.Gameplay.Audio;
+using Playeble.Scripts.Gameplay.Kitten;
 
 namespace Playeble.Scripts.Gameplay.Dragon
 {
@@ -41,6 +43,50 @@ namespace Playeble.Scripts.Gameplay.Dragon
         public float BlockCollisionEffectLifetime { get; }
         public Vector3 BlockCollisionEffectOffset { get; }
 
+        public HermiteCurve DragonPullCurve { get; }
+        public HermiteCurve BlockReboundCurve { get; }
+        public Vector2 BlockReboundSpeedMultiplier { get; }
+        public GameAudio Audio { get; }
+
+        // Котёнок в конце пути (null — режим без котёнка: проигрыш при достижении конца).
+        public KittenView Kitten { get; set; }
+        // Дракон сейчас атакует котёнка (держит огонь включённым).
+        public bool DragonAttacking { get; set; }
+        // Последнее сердце котёнка опустело — проигрыш.
+        public bool KittenDead { get; set; }
+        // На поле не осталось блоков: смотка без зоны и ускоренная (WoolCrush AutomaticWinSystem).
+        public bool AutoWinActive { get; set; }
+
+        /// <summary>Дракон смотан целиком и проиграл анимацию смерти (WoolCrush KilledTag).</summary>
+        public bool DragonKilled { get; set; }
+        // WoolCrush UnwindConfig.BoostedUnwindDuration.
+        public float BoostedWindSecondsPerScale { get; set; } = 0.2f;
+
+        // WoolCrush UnwindConfig.NoBoostThreshold (Basic 1): a scale is unwound only while its centre is below
+        // this share of the screen height (0 = bottom, 1 = top).
+        public float WindZoneHeight01 { get; set; } = 0.89f;
+
+        // WoolCrush UnwindConfig.BordersThreshold: the scale centre must lie within [1 - t, t] of the screen width.
+        public float WindZoneBorders01 { get; set; } = 0.988f;
+
+        /// <summary>
+        /// How far before the path end the head stops. WoolCrush DragonSpawnSystem: BarrierData = path length - attack range,
+        /// so the dragon stops exactly where it starts attacking the kitten. Without a kitten: the hard-stop setting.
+        /// </summary>
+        public float DragonStopRemaining
+        {
+            get
+            {
+                if (Kitten != null)
+                {
+                    return Mathf.Max(0f, Kitten.AttackRange);
+                }
+
+                var settings = DragonVariableAccelerationSettings;
+                return settings != null ? Mathf.Max(0f, settings.EndStopDistance) : 0f;
+            }
+        }
+
         public Action GameEnd;
 
         public GameContext(
@@ -68,8 +114,16 @@ namespace Playeble.Scripts.Gameplay.Dragon
             RectTransform windZoneLine,
             GameObject blockCollisionEffectPrefab,
             float blockCollisionEffectLifetime,
-            Vector3 blockCollisionEffectOffset)
+            Vector3 blockCollisionEffectOffset,
+            HermiteCurve dragonPullCurve,
+            HermiteCurve blockReboundCurve,
+            Vector2 blockReboundSpeedMultiplier,
+            GameAudio audio)
         {
+            Audio = audio;
+            DragonPullCurve = dragonPullCurve;
+            BlockReboundCurve = blockReboundCurve;
+            BlockReboundSpeedMultiplier = blockReboundSpeedMultiplier;
             WorldCamera = worldCamera;
             UiCanvas = uiCanvas;
             WindZoneLine = windZoneLine;
@@ -97,6 +151,14 @@ namespace Playeble.Scripts.Gameplay.Dragon
             DragonRebukeDuration = dragonRebukeDuration;
             DragonVariableAccelerationSettings = dragonVariableAccelerationSettings;
             BlockMoveSpeed = blockMoveSpeed;
+        }
+
+        public void PlaySfx(SfxType type)
+        {
+            if (Audio != null)
+            {
+                Audio.Play(type);
+            }
         }
 
         public void RiseGameEndAction()

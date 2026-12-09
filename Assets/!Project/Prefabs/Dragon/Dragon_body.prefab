@@ -171,3 +171,5 @@ MonoBehaviour:
   _color: 256
   _isUnwinding: 0
   _renderer: {fileID: 2845443320562647983}
+  _removeEffect: {fileID: 463955827888298746, guid: bddd3cfa6ebb8cd41a7ce06dacfc6ae4, type: 3}
+  _removeEffectLifetime: 1

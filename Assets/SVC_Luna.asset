@@ -749,7 +749,7 @@ MonoBehaviour:
     subShaderIndex: 0
     upToDate: 1
     keywords: []
-  version: 1141
+  version: 1222
   _shaderParsedShaders:
   - ParsedSubShaders:
     - Index: 0
@@ -2191,40 +2191,39 @@ MonoBehaviour:
             \tvec4 hlslcc_mtx4x4unity_MatrixVP[4];\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\nUNITY_BINDING(1)
             uniform UnityPerDraw {\n#endif\n\tUNITY_UNIFORM vec4                hlslcc_mtx4x4unity_ObjectToWorld[4];\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_WorldToObject[4];\n\tUNITY_UNIFORM
-            vec4 Xhlslcc_UnusedXunity_LODFade;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_WorldTransformParams;\n\tUNITY_UNIFORM
-            vec4 Xhlslcc_UnusedXunity_RenderingLayer;\n\tUNITY_UNIFORM mediump vec4
-            Xhlslcc_UnusedXunity_LightData;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_LightIndices[2];\n\tUNITY_UNIFORM
-            vec4 Xhlslcc_UnusedXunity_ProbesOcclusion;\n\tUNITY_UNIFORM mediump vec4
-            Xhlslcc_UnusedXunity_SpecCube0_HDR;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_SpecCube1_HDR;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_LODFade;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_WorldTransformParams;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_RenderingLayer;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_LightData;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_LightIndices[2];\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_ProbesOcclusion;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SpecCube0_HDR;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SpecCube1_HDR;\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_SpecCube0_BoxMax;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SpecCube0_BoxMin;\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_SpecCube0_ProbePosition;\n\tUNITY_UNIFORM vec4
             Xhlslcc_UnusedXunity_SpecCube1_BoxMax;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SpecCube1_BoxMin;\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_SpecCube1_ProbePosition;\n\tUNITY_UNIFORM vec4
             Xhlslcc_UnusedXunity_LightmapST;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_DynamicLightmapST;\n\tUNITY_UNIFORM
-            mediump vec4 Xhlslcc_UnusedXunity_SHAr;\n\tUNITY_UNIFORM mediump vec4
-            Xhlslcc_UnusedXunity_SHAg;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_SHAb;\n\tUNITY_UNIFORM
-            mediump vec4 Xhlslcc_UnusedXunity_SHBr;\n\tUNITY_UNIFORM mediump vec4
-            Xhlslcc_UnusedXunity_SHBg;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_SHBb;\n\tUNITY_UNIFORM
-            mediump vec4 Xhlslcc_UnusedXunity_SHC;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_RendererBounds_Min;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SHAr;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SHAg;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SHAb;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SHBr;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SHBg;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SHBb;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SHC;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_RendererBounds_Min;\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_RendererBounds_Max;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_MotionVectorsParams;\n\tUNITY_UNIFORM vec4
             Xhlslcc_UnusedXunity_SpriteColor;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SpriteProps;\n#if
             HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\nUNITY_BINDING(0)
             uniform UnityPerMaterial {\n#endif\n\tUNITY_UNIFORM vec4               
-            _MainTex_ST;\n\tUNITY_UNIFORM vec4                _Color;\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\nin
-            highp vec3 in_POSITION0;\nin highp vec4 in_COLOR0;\nin highp vec4 in_TEXCOORD0;\nin
-            highp vec4 in_TEXCOORD2;\nout highp vec4 vs_TEXCOORD0;\nout highp vec4
-            vs_TEXCOORD1;\nout highp vec4 vs_COLOR0;\nvec4 u_xlat0;\nvec4 u_xlat1;\nvoid
-            main()\n{\n    u_xlat0 = in_POSITION0.yyyy * hlslcc_mtx4x4unity_ObjectToWorld[1];\n   
+            _MainTex_ST;\n\tUNITY_UNIFORM vec4                _Color;\n\tUNITY_UNIFORM
+            float                _LunaUseConstants;\n\tUNITY_UNIFORM float               
+            _LunaCustom1X;\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\nin highp
+            vec3 in_POSITION0;\nin highp vec4 in_COLOR0;\nin highp vec4 in_TEXCOORD0;\nout
+            highp vec4 vs_TEXCOORD0;\nout highp vec4 vs_COLOR0;\nvec4 u_xlat0;\nvec4
+            u_xlat1;\nvoid main()\n{\n    u_xlat0 = in_POSITION0.yyyy * hlslcc_mtx4x4unity_ObjectToWorld[1];\n   
             u_xlat0 = hlslcc_mtx4x4unity_ObjectToWorld[0] * in_POSITION0.xxxx + u_xlat0;\n   
             u_xlat0 = hlslcc_mtx4x4unity_ObjectToWorld[2] * in_POSITION0.zzzz + u_xlat0;\n   
             u_xlat0 = u_xlat0 + hlslcc_mtx4x4unity_ObjectToWorld[3];\n    u_xlat1
             = u_xlat0.yyyy * hlslcc_mtx4x4unity_MatrixVP[1];\n    u_xlat1 = hlslcc_mtx4x4unity_MatrixVP[0]
             * u_xlat0.xxxx + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_MatrixVP[2]
             * u_xlat0.zzzz + u_xlat1;\n    gl_Position = hlslcc_mtx4x4unity_MatrixVP[3]
-            * u_xlat0.wwww + u_xlat1;\n    vs_TEXCOORD0 = in_TEXCOORD0;\n    vs_TEXCOORD1
-            = in_TEXCOORD2;\n    vs_COLOR0 = in_COLOR0 * _Color;\n    return;\n}\n\n"
+            * u_xlat0.wwww + u_xlat1;\n    vs_TEXCOORD0 = in_TEXCOORD0;\n    vs_COLOR0
+            = in_COLOR0 * _Color;\n    return;\n}\n\n"
           FragmentProgram: "\n#version 300 es\n\nprecision highp float;\nprecision
             highp int;\n#define HLSLCC_ENABLE_UNIFORM_BUFFERS 0\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n#define
             UNITY_UNIFORM\n#else\n#define UNITY_UNIFORM uniform\n#endif\n#define
@@ -2233,19 +2232,18 @@ MonoBehaviour:
             = x, std140)\n#else\n#define UNITY_LOCATION(x)\n#define UNITY_BINDING(x)
             layout(std140)\n#endif\nuniform \tvec2 _GlobalMipBias;\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\nUNITY_BINDING(0)
             uniform UnityPerMaterial {\n#endif\n\tUNITY_UNIFORM vec4               
-            _MainTex_ST;\n\tUNITY_UNIFORM vec4                _Color;\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\nUNITY_LOCATION(0)
+            _MainTex_ST;\n\tUNITY_UNIFORM vec4                _Color;\n\tUNITY_UNIFORM
+            float                _LunaUseConstants;\n\tUNITY_UNIFORM float               
+            _LunaCustom1X;\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\nUNITY_LOCATION(0)
             uniform mediump sampler2D _MainTex;\nin highp  vec4 vs_TEXCOORD0;\nin
-            highp  vec4 vs_TEXCOORD1;\nin highp  vec4 vs_COLOR0;\nlayout(location
-            = 0) out mediump vec4 SV_Target0;\nvec2 u_xlat0;\nmediump vec4 u_xlat16_0;\nvec4
-            u_xlat1;\nvec3 u_xlat2;\nbool u_xlatb2;\nvoid main()\n{\n    u_xlat0.xy
-            = vs_TEXCOORD0.xy * _MainTex_ST.xy + _MainTex_ST.zw;\n    u_xlat16_0.x
-            = texture(_MainTex, u_xlat0.xy, _GlobalMipBias.x).x;\n    u_xlat2.x =
-            u_xlat16_0.x * vs_COLOR0.w + -9.99999975e-06;\n    u_xlatb2 = u_xlat2.x<0.0;\n   
-            if(u_xlatb2){discard;}\n    u_xlat2.xyz = vs_TEXCOORD0.zzz * vs_COLOR0.xyz
-            + vs_COLOR0.xyz;\n    u_xlat2.xyz = u_xlat2.xyz + (-vs_TEXCOORD1.xyz);\n   
-            u_xlat16_0.yzw = u_xlat16_0.xxx * u_xlat2.xyz + vs_TEXCOORD1.xyz;\n   
-            u_xlat1 = u_xlat16_0.yzwx * vs_COLOR0;\n    SV_Target0 = u_xlat1;\n   
-            return;\n}\n\n"
+            highp  vec4 vs_COLOR0;\nlayout(location = 0) out highp vec4 SV_Target0;\nvec2
+            u_xlat0;\nfloat u_xlat1;\nbool u_xlatb1;\nvoid main()\n{\n    u_xlat0.xy
+            = vs_TEXCOORD0.xy * _MainTex_ST.xy + _MainTex_ST.zw;\n    u_xlat0.x =
+            texture(_MainTex, u_xlat0.xy, _GlobalMipBias.x).x;\n    u_xlat1 = (-vs_TEXCOORD0.z)
+            + _LunaCustom1X;\n    u_xlat1 = _LunaUseConstants * u_xlat1 + vs_TEXCOORD0.z;\n   
+            u_xlat0.x = u_xlat0.x * vs_COLOR0.w;\n    u_xlat0.x = u_xlat0.x * u_xlat1
+            + u_xlat0.x;\n    u_xlatb1 = u_xlat0.x==0.0;\n    if(u_xlatb1){discard;}\n   
+            SV_Target0.xyz = vs_COLOR0.xyz;\n    SV_Target0.w = u_xlat0.x;\n    return;\n}\n\n"
           LOD: 0
           readDepth: 0
           PassId: 0
@@ -2336,21 +2334,19 @@ MonoBehaviour:
             \tvec4 hlslcc_mtx4x4unity_MatrixVP[4];\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\nUNITY_BINDING(1)
             uniform UnityPerDraw {\n#endif\n\tUNITY_UNIFORM vec4                hlslcc_mtx4x4unity_ObjectToWorld[4];\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_WorldToObject[4];\n\tUNITY_UNIFORM
-            vec4 Xhlslcc_UnusedXunity_LODFade;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_WorldTransformParams;\n\tUNITY_UNIFORM
-            vec4 Xhlslcc_UnusedXunity_RenderingLayer;\n\tUNITY_UNIFORM mediump vec4
-            Xhlslcc_UnusedXunity_LightData;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_LightIndices[2];\n\tUNITY_UNIFORM
-            vec4 Xhlslcc_UnusedXunity_ProbesOcclusion;\n\tUNITY_UNIFORM mediump vec4
-            Xhlslcc_UnusedXunity_SpecCube0_HDR;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_SpecCube1_HDR;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_LODFade;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_WorldTransformParams;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_RenderingLayer;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_LightData;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_LightIndices[2];\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_ProbesOcclusion;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SpecCube0_HDR;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SpecCube1_HDR;\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_SpecCube0_BoxMax;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SpecCube0_BoxMin;\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_SpecCube0_ProbePosition;\n\tUNITY_UNIFORM vec4
             Xhlslcc_UnusedXunity_SpecCube1_BoxMax;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SpecCube1_BoxMin;\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_SpecCube1_ProbePosition;\n\tUNITY_UNIFORM vec4
             Xhlslcc_UnusedXunity_LightmapST;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_DynamicLightmapST;\n\tUNITY_UNIFORM
-            mediump vec4 Xhlslcc_UnusedXunity_SHAr;\n\tUNITY_UNIFORM mediump vec4
-            Xhlslcc_UnusedXunity_SHAg;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_SHAb;\n\tUNITY_UNIFORM
-            mediump vec4 Xhlslcc_UnusedXunity_SHBr;\n\tUNITY_UNIFORM mediump vec4
-            Xhlslcc_UnusedXunity_SHBg;\n\tUNITY_UNIFORM mediump vec4 Xhlslcc_UnusedXunity_SHBb;\n\tUNITY_UNIFORM
-            mediump vec4 Xhlslcc_UnusedXunity_SHC;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_RendererBounds_Min;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SHAr;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SHAg;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SHAb;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SHBr;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SHBg;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_SHBb;\n\tUNITY_UNIFORM
+            vec4 Xhlslcc_UnusedXunity_SHC;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXunity_RendererBounds_Min;\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_RendererBounds_Max;\n\tUNITY_UNIFORM vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousM[4];\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXhlslcc_mtx4x4unity_MatrixPreviousMI[4];\n\tUNITY_UNIFORM
             vec4 Xhlslcc_UnusedXunity_MotionVectorsParams;\n\tUNITY_UNIFORM vec4
@@ -2358,21 +2354,21 @@ MonoBehaviour:
             HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\nUNITY_BINDING(0)
             uniform UnityPerMaterial {\n#endif\n\tUNITY_UNIFORM vec4               
             _MainTex_ST;\n\tUNITY_UNIFORM vec4                _Color;\n\tUNITY_UNIFORM
-            float                _colorOffset;\n\tUNITY_UNIFORM float               
-            _colorCount;\n\tUNITY_UNIFORM float                _maskPower;\n\tUNITY_UNIFORM
-            float                _power;\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\nin
-            highp vec3 in_POSITION0;\nin highp vec4 in_COLOR0;\nin highp vec4 in_TEXCOORD0;\nin
-            highp vec4 in_TEXCOORD1;\nout highp vec4 vs_TEXCOORD0;\nout highp vec4
-            vs_TEXCOORD1;\nout highp vec4 vs_COLOR0;\nvec4 u_xlat0;\nvec4 u_xlat1;\nvoid
-            main()\n{\n    u_xlat0 = in_POSITION0.yyyy * hlslcc_mtx4x4unity_ObjectToWorld[1];\n   
-            u_xlat0 = hlslcc_mtx4x4unity_ObjectToWorld[0] * in_POSITION0.xxxx + u_xlat0;\n   
+            float                _LunaUseConstants;\n\tUNITY_UNIFORM float               
+            _LunaCustom1X;\n\tUNITY_UNIFORM vec4                _LunaCustom2;\n#if
+            HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\nin highp vec3 in_POSITION0;\nin
+            highp vec4 in_COLOR0;\nin highp vec4 in_TEXCOORD0;\nin highp vec4 in_TEXCOORD2;\nout
+            highp vec4 vs_TEXCOORD0;\nout highp vec4 vs_TEXCOORD1;\nout highp vec4
+            vs_COLOR0;\nvec4 u_xlat0;\nvec4 u_xlat1;\nvoid main()\n{\n    u_xlat0
+            = in_POSITION0.yyyy * hlslcc_mtx4x4unity_ObjectToWorld[1];\n    u_xlat0
+            = hlslcc_mtx4x4unity_ObjectToWorld[0] * in_POSITION0.xxxx + u_xlat0;\n   
             u_xlat0 = hlslcc_mtx4x4unity_ObjectToWorld[2] * in_POSITION0.zzzz + u_xlat0;\n   
             u_xlat0 = u_xlat0 + hlslcc_mtx4x4unity_ObjectToWorld[3];\n    u_xlat1
             = u_xlat0.yyyy * hlslcc_mtx4x4unity_MatrixVP[1];\n    u_xlat1 = hlslcc_mtx4x4unity_MatrixVP[0]
             * u_xlat0.xxxx + u_xlat1;\n    u_xlat1 = hlslcc_mtx4x4unity_MatrixVP[2]
             * u_xlat0.zzzz + u_xlat1;\n    gl_Position = hlslcc_mtx4x4unity_MatrixVP[3]
             * u_xlat0.wwww + u_xlat1;\n    vs_TEXCOORD0 = in_TEXCOORD0;\n    vs_TEXCOORD1
-            = in_TEXCOORD1;\n    vs_COLOR0 = in_COLOR0 * _Color;\n    return;\n}\n\n"
+            = in_TEXCOORD2;\n    vs_COLOR0 = in_COLOR0 * _Color;\n    return;\n}\n\n"
           FragmentProgram: "\n#version 300 es\n\nprecision highp float;\nprecision
             highp int;\n#define HLSLCC_ENABLE_UNIFORM_BUFFERS 0\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n#define
             UNITY_UNIFORM\n#else\n#define UNITY_UNIFORM uniform\n#endif\n#define
@@ -2382,34 +2378,23 @@ MonoBehaviour:
             layout(std140)\n#endif\nuniform \tvec2 _GlobalMipBias;\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\nUNITY_BINDING(0)
             uniform UnityPerMaterial {\n#endif\n\tUNITY_UNIFORM vec4               
             _MainTex_ST;\n\tUNITY_UNIFORM vec4                _Color;\n\tUNITY_UNIFORM
-            float                _colorOffset;\n\tUNITY_UNIFORM float               
-            _colorCount;\n\tUNITY_UNIFORM float                _maskPower;\n\tUNITY_UNIFORM
-            float                _power;\n#if HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\nUNITY_LOCATION(0)
-            uniform mediump sampler2D _MainTex;\nUNITY_LOCATION(1) uniform mediump
-            sampler2D _occlusionMask;\nin highp  vec4 vs_TEXCOORD0;\nin highp  vec4
-            vs_TEXCOORD1;\nin highp  vec4 vs_COLOR0;\nlayout(location = 0) out mediump
-            vec4 SV_Target0;\nvec3 u_xlat0;\nmediump vec3 u_xlat16_0;\nvec4 u_xlat1;\nmediump
-            float u_xlat16_1;\nmediump float u_xlat16_2;\nfloat u_xlat3;\nbool u_xlatb3;\nmediump
-            float u_xlat16_4;\nfloat u_xlat6;\nfloat u_xlat9;\nvoid main()\n{\n   
-            u_xlat0.xy = vs_TEXCOORD0.xy * _MainTex_ST.xy + _MainTex_ST.zw;\n   
-            u_xlat16_0.xy = texture(_MainTex, u_xlat0.xy, _GlobalMipBias.x).xw;\n   
-            u_xlat16_1 = min(u_xlat16_0.x, u_xlat16_0.y);\n    u_xlat16_4 = u_xlat16_0.x;\n   
-            u_xlat16_4 = clamp(u_xlat16_4, 0.0, 1.0);\n    u_xlat0.x = log2(u_xlat16_4);\n   
-            u_xlat0.x = u_xlat0.x * _maskPower;\n    u_xlat0.x = exp2(u_xlat0.x);\n   
-            u_xlat3 = u_xlat16_1 * vs_COLOR0.w + -9.99999975e-06;\n    u_xlat1.w
-            = u_xlat16_1 * vs_COLOR0.w;\n    u_xlatb3 = u_xlat3<0.0;\n    if(u_xlatb3){discard;}\n   
-            u_xlat3 = (-vs_COLOR0.x) + 1.0;\n    u_xlat0.x = max(u_xlat3, u_xlat0.x);\n   
-            u_xlat0.y = u_xlat0.x * 0.899999976 + 0.0299999993;\n    u_xlat6 = vs_TEXCOORD1.x
-            + _colorOffset;\n    u_xlat6 = u_xlat6 + 0.5;\n    u_xlat9 = max(_colorCount,
-            9.99999975e-06);\n    u_xlat0.x = u_xlat6 / u_xlat9;\n    u_xlat16_0.xyz
-            = texture(_occlusionMask, u_xlat0.xy, _GlobalMipBias.x).xyz;\n    u_xlat16_2
-            = dot(u_xlat16_0.xyz, vec3(0.212672904, 0.715152204, 0.0721750036));\n   
-            u_xlat0.xyz = u_xlat16_0.xyz + (-vec3(u_xlat16_2));\n    u_xlat0.xyz
-            = vec3(vec3(_power, _power, _power)) * u_xlat0.xyz + vec3(u_xlat16_2);\n   
-            u_xlat0.xyz = u_xlat0.xyz + vec3(-0.217637643, -0.217637643, -0.217637643);\n   
-            u_xlat0.xyz = vec3(vec3(_power, _power, _power)) * u_xlat0.xyz + vec3(0.217637643,
-            0.217637643, 0.217637643);\n    u_xlat1.xyz = u_xlat0.xyz * vs_COLOR0.xyz;\n   
-            SV_Target0 = u_xlat1;\n    return;\n}\n\n"
+            float                _LunaUseConstants;\n\tUNITY_UNIFORM float               
+            _LunaCustom1X;\n\tUNITY_UNIFORM vec4                _LunaCustom2;\n#if
+            HLSLCC_ENABLE_UNIFORM_BUFFERS\n};\n#endif\nUNITY_LOCATION(0) uniform
+            mediump sampler2D _MainTex;\nin highp  vec4 vs_TEXCOORD0;\nin highp 
+            vec4 vs_TEXCOORD1;\nin highp  vec4 vs_COLOR0;\nlayout(location = 0) out
+            highp vec4 SV_Target0;\nvec2 u_xlat0;\nvec4 u_xlat1;\nvec3 u_xlat2;\nvec3
+            u_xlat3;\nbool u_xlatb3;\nvoid main()\n{\n    u_xlat0.xy = vs_TEXCOORD0.xy
+            * _MainTex_ST.xy + _MainTex_ST.zw;\n    u_xlat0.x = texture(_MainTex,
+            u_xlat0.xy, _GlobalMipBias.x).x;\n    u_xlat1.w = u_xlat0.x * vs_COLOR0.w;\n   
+            u_xlatb3 = u_xlat1.w==0.0;\n    if(u_xlatb3){discard;}\n    u_xlat3.x
+            = (-vs_TEXCOORD0.z) + _LunaCustom1X;\n    u_xlat3.x = _LunaUseConstants
+            * u_xlat3.x + vs_TEXCOORD0.z;\n    u_xlat2.xyz = (-vs_TEXCOORD1.xyz)
+            + _LunaCustom2.xyz;\n    u_xlat2.xyz = vec3(_LunaUseConstants) * u_xlat2.xyz
+            + vs_TEXCOORD1.xyz;\n    u_xlat3.x = u_xlat3.x + 1.0;\n    u_xlat3.xyz
+            = u_xlat3.xxx * vs_COLOR0.xyz + (-u_xlat2.xyz);\n    u_xlat1.xyz = u_xlat0.xxx
+            * u_xlat3.xyz + u_xlat2.xyz;\n    SV_Target0 = u_xlat1 * vs_COLOR0;\n   
+            return;\n}\n\n"
           LOD: 0
           readDepth: 0
           PassId: 0

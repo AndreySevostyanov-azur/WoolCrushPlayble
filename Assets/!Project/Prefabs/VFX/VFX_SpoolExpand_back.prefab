@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5586057919818043374}
   - component: {fileID: 1538160135309832197}
   - component: {fileID: 4069815914104316060}
+  - component: {fileID: 5866110374227471679}
   m_Layer: 10
   m_Name: electricity
   m_TagString: Untagged
@@ -4927,6 +4928,7 @@ GameObject:
   - component: {fileID: 861286058478092342}
   - component: {fileID: 7044704592823409448}
   - component: {fileID: 2743458899111823697}
+  - component: {fileID: 4208397619571387172}
   m_Layer: 10
   m_Name: borderFill
   m_TagString: Untagged
@@ -14691,3 +14693,31 @@ MonoBehaviour:
   m_UseCustomView: 0
   m_CustomViewSize: 10
   m_TimeScaleMultiplier: 1
+--- !u!114 &5866110374227471679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715588534452006044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0.5
+  _custom2: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &4208397619571387172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8244349791321396059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0
+  _custom2: {r: 0, g: 0, b: 0, a: 0}

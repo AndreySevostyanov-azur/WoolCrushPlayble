@@ -158,6 +158,9 @@ namespace Playeble.Scripts.Gameplay.Dragon
             {
                 DragonDeathEffect = headGo.DragonDeathObject,
                 DragonFireEffect = headGo.DragonBreathObject,
+                DragonFireParticles = headGo.DragonBreathObject != null
+                    ? headGo.DragonBreathObject.GetComponent<ParticleSystem>()
+                    : null,
                 DragonHeadAnimator = headGo.DragonHeadAnimator,
             });
             EcsUtils.SetComponent(transformPool, headEntity, new TransformRef { Value = headTransformValue });
@@ -177,7 +180,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
             {
                 BodySpawned = 0,
                 TailSpawned = false,
-                MaxHeadDistanceReached = _ctx.DragonInitialHeadDistance
+                TrailingDistance = _ctx.DragonInitialHeadDistance
             });
         }
     }

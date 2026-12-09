@@ -4827,6 +4827,7 @@ GameObject:
   - component: {fileID: 4896938681338916998}
   - component: {fileID: 3365521600750238143}
   - component: {fileID: 6979629748914518939}
+  - component: {fileID: 172398858372757173}
   m_Layer: 10
   m_Name: initArrow_glow
   m_TagString: Untagged
@@ -9754,6 +9755,7 @@ GameObject:
   - component: {fileID: 5401577171192116564}
   - component: {fileID: 2813900076579062494}
   - component: {fileID: 8786720752427962567}
+  - component: {fileID: 1080559602977396578}
   m_Layer: 10
   m_Name: initArrow_add
   m_TagString: Untagged
@@ -14672,6 +14674,7 @@ GameObject:
   - component: {fileID: 6692518996336093794}
   - component: {fileID: 3463243988823195064}
   - component: {fileID: 6105784542655005694}
+  - component: {fileID: 6664063503854251445}
   m_Layer: 10
   m_Name: sparklesGlow_add
   m_TagString: Untagged
@@ -19581,6 +19584,7 @@ GameObject:
   - component: {fileID: 4003571726349224571}
   - component: {fileID: 5775000500021938051}
   - component: {fileID: 5628551572751593087}
+  - component: {fileID: 5095796339066651896}
   m_Layer: 10
   m_Name: suareBorder
   m_TagString: Untagged
@@ -24481,6 +24485,7 @@ GameObject:
   - component: {fileID: 2189496293137283023}
   - component: {fileID: 7945135624576506660}
   - component: {fileID: 7565150829738919750}
+  - component: {fileID: 4780878509964423469}
   m_Layer: 10
   m_Name: sparklesStar_add
   m_TagString: Untagged
@@ -29391,6 +29396,7 @@ GameObject:
   - component: {fileID: 5401544726246218680}
   - component: {fileID: 3903999410973437387}
   - component: {fileID: 6145284924122035870}
+  - component: {fileID: 3509763550582443848}
   m_Layer: 10
   m_Name: borderFill
   m_TagString: Untagged
@@ -34280,3 +34286,87 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &172398858372757173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 848693571759811956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0
+  _custom2: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &1080559602977396578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2594088156167395246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 1
+  _custom2: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &6664063503854251445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2706665689442390532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0.2443247
+  _custom2: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &5095796339066651896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3107992769195877006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0.4336067
+  _custom2: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &4780878509964423469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3976003338830357505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0.4886494
+  _custom2: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &3509763550582443848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8278263359729513386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 0
+  _custom2: {r: 0, g: 0, b: 0, a: 0}

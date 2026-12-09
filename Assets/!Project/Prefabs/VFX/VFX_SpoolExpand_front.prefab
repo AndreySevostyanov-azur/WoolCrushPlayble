@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5036854248210625260}
   - component: {fileID: 4507791717895880660}
   - component: {fileID: 5995662473635353176}
+  - component: {fileID: 8775261812862717394}
   m_Layer: 10
   m_Name: arrows
   m_TagString: Untagged
@@ -9724,3 +9725,17 @@ MonoBehaviour:
   m_UseCustomView: 0
   m_CustomViewSize: 10
   m_TimeScaleMultiplier: 1
+--- !u!114 &8775261812862717394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3369076450380302277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9bc1299bb934579a059a3671e74a6ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _custom1X: 4
+  _custom2: {r: 1, g: 0.5287268, b: 0, a: 0}
