@@ -22,6 +22,8 @@ namespace Playeble.Scripts
         [SerializeField] private Vector3 _fingerOffsetPosition;
         [SerializeField] private Transform _clickHand;
         [SerializeField] private Transform _fingerTargetBlock;
+        [Tooltip("Размер пальца относительно заданного в сцене. Палец масштабируется вокруг точки блока, кончик остаётся на блоке")]
+        [Range(0.3f, 1.5f)] [SerializeField] private float _fingerScale = 0.7f;
         [SerializeField] private Canvas _uiCanvas;
         [SerializeField] private Camera _worldCamera;
         [SerializeField] private GameObject _startScreen;
@@ -123,7 +125,11 @@ namespace Playeble.Scripts
         private float _endScreenTimer = -1f;
         private Vector3 _fingerStartPosition;
         private Vector2 _fingerStartAnchoredPosition;
+        private Vector2 _fingerBaseSize;
         private RectTransform _clickHandRect;
+        private Canvas _fingerCanvas;
+        private RectTransform _fingerScalerRect;
+        private float _fingerReferenceHeight;
 
         private readonly List<Type> _gameplaySystemsTypes = new List<Type>();
         private readonly List<Type> _collisionSystemsTypes = new List<Type>();
@@ -140,6 +146,18 @@ namespace Playeble.Scripts
             if (_clickHandRect != null)
             {
                 _fingerStartAnchoredPosition = _clickHandRect.anchoredPosition;
+                _fingerBaseSize = _clickHandRect.sizeDelta;
+
+                var handCanvas = _clickHandRect.GetComponentInParent<Canvas>();
+                _fingerCanvas = handCanvas != null ? handCanvas.rootCanvas : null;
+                var scaler = _fingerCanvas != null ? _fingerCanvas.GetComponent<CanvasScaler>() : null;
+                if (scaler != null
+                    && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize
+                    && scaler.referenceResolution.y > 0f)
+                {
+                    _fingerScalerRect = scaler.transform as RectTransform;
+                    _fingerReferenceHeight = scaler.referenceResolution.y;
+                }
             }
             else if (_clickHand != null)
             {
@@ -609,6 +627,13 @@ namespace Playeble.Scripts
             }
         }
 
+        /// <summary>
+        /// Tutorial hand: pinned to the target block every frame and sized like the blocks on every screen.
+        /// The blocks are drawn by the orthographic world camera, so their size and their distance from the
+        /// screen centre are a fixed share of the screen height. The hand lives on a scaled canvas whose units
+        /// change with the aspect (Expand / match-width scalers shrink the UI on narrow screens), so its size and
+        /// offset, authored at the reference resolution, are multiplied by canvas height / reference height.
+        /// </summary>
         private void UpdateFingerPosition()
         {
             if (_clickHand == null)
@@ -616,45 +641,71 @@ namespace Playeble.Scripts
                 return;
             }
 
-            if (_fingerTargetBlock != null && _uiCanvas != null)
-            {
-                var worldCamera = _worldCamera != null ? _worldCamera : Camera.main;
-                if (worldCamera != null)
-                {
-                    var screenPoint = (Vector2)worldCamera.WorldToScreenPoint(_fingerTargetBlock.position);
-                    var canvasRect = _uiCanvas.transform as RectTransform;
-                    var canvasCamera = _uiCanvas.renderMode == RenderMode.ScreenSpaceOverlay
-                        ? null
-                        : (_uiCanvas.worldCamera != null ? _uiCanvas.worldCamera : worldCamera);
-
-                    if (canvasRect != null &&
-                        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                            canvasRect, screenPoint, canvasCamera, out var localPoint))
-                    {
-                        var offset = new Vector2(_fingerOffsetPosition.x, _fingerOffsetPosition.y);
-                        if (_clickHandRect != null)
-                        {
-                            _clickHandRect.anchoredPosition = localPoint + offset;
-                        }
-                        else
-                        {
-                            _clickHand.position = canvasRect.TransformPoint(localPoint + offset);
-                        }
-
-                        return;
-                    }
-                }
-            }
-
-            var fallbackOffset = new Vector2(_fingerOffsetPosition.x, _fingerOffsetPosition.y);
-            if (_clickHandRect != null)
-            {
-                _clickHandRect.anchoredPosition = _fingerStartAnchoredPosition + fallbackOffset;
-            }
-            else
+            if (_clickHandRect == null)
             {
                 _clickHand.position = _fingerStartPosition + _fingerOffsetPosition;
+                return;
             }
+
+            var uiScale = GetFingerUiScale();
+            // Size and offset shrink together, i.e. the hand scales around the pointed spot.
+            var handScale = uiScale * _fingerScale;
+            var offset = new Vector2(_fingerOffsetPosition.x, _fingerOffsetPosition.y) * handScale;
+            _clickHandRect.sizeDelta = _fingerBaseSize * handScale;
+
+            Vector2 anchored;
+            if (_fingerTargetBlock != null && TryGetFingerAnchoredPosition(_fingerTargetBlock.position, out anchored))
+            {
+                _clickHandRect.anchoredPosition = anchored + offset;
+                return;
+            }
+
+            // No target block: the authored spot relative to the screen centre, scaled the same way as the blocks.
+            _clickHandRect.anchoredPosition = _fingerStartAnchoredPosition * uiScale + offset;
+        }
+
+        /// <summary>Canvas units now / canvas units at the reference resolution, in terms of screen height.</summary>
+        private float GetFingerUiScale()
+        {
+            if (_fingerScalerRect == null)
+            {
+                return 1f;
+            }
+
+            var height = _fingerScalerRect.rect.height;
+            return height > 0.0001f ? height / _fingerReferenceHeight : 1f;
+        }
+
+        /// <summary>The hand's anchoredPosition that puts its pivot over the given world point.</summary>
+        private bool TryGetFingerAnchoredPosition(Vector3 worldPoint, out Vector2 anchored)
+        {
+            anchored = default(Vector2);
+            var worldCamera = _worldCamera != null ? _worldCamera : Camera.main;
+            var parent = _clickHandRect.parent as RectTransform;
+            if (worldCamera == null || parent == null)
+            {
+                return false;
+            }
+
+            var canvas = _fingerCanvas != null ? _fingerCanvas : _uiCanvas;
+            Camera canvasCamera = null;
+            if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            {
+                canvasCamera = canvas.worldCamera != null ? canvas.worldCamera : worldCamera;
+            }
+
+            var screenPoint = (Vector2)worldCamera.WorldToScreenPoint(worldPoint);
+            Vector2 local;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPoint, canvasCamera, out local))
+            {
+                return false;
+            }
+
+            // anchoredPosition is measured from the anchor reference point, local points from the parent pivot.
+            var anchor = (_clickHandRect.anchorMin + _clickHandRect.anchorMax) * 0.5f;
+            var rect = parent.rect;
+            anchored = local - new Vector2(rect.x + rect.width * anchor.x, rect.y + rect.height * anchor.y);
+            return true;
         }
         
         private void ShowBootOverlay(string message)

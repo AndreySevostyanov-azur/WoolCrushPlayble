@@ -1426,91 +1426,91 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[0].tangent.x
-      value: 0.010999
+      value: 0.01070955
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[0].tangent.y
-      value: -0.0000002019417
+      value: -0.0000001966274
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[0].tangent.z
-      value: -1.277617
+      value: -1.243995
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[1].tangent.x
-      value: 0.001466224
+      value: 0.001427639
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[1].tangent.y
-      value: 0.0000003590942
+      value: 0.0000003496444
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[1].tangent.z
-      value: -0.830218
+      value: -0.8083702
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[2].tangent.x
-      value: -0.4256739
+      value: -0.414472
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[2].tangent.y
-      value: 0.0000006111082
+      value: 0.0000005950264
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[2].tangent.z
-      value: 0.006842224
+      value: 0.006662165
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[3].tangent.x
-      value: -0.4451424
+      value: -0.4334281
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[3].tangent.y
-      value: 0.000002373046
+      value: 0.000002310597
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[3].tangent.z
-      value: 0.002667339
+      value: 0.002597146
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[4].tangent.x
-      value: -0.0000826434
+      value: -0.00008046857
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[4].tangent.y
-      value: 0.000000802342
+      value: 0.0000007812278
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[4].tangent.z
-      value: -0.5698625
+      value: -0.5548661
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[5].tangent.x
-      value: -0.006241899
+      value: -0.006077638
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[5].tangent.y
-      value: 0.000001220403
+      value: 0.000001188287
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[5].tangent.z
-      value: -1.388498
+      value: -1.351959
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[6].tangent.x
-      value: -0.01055421
+      value: -0.01027647
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[6].tangent.y
-      value: 0.0000004299863
+      value: 0.0000004186709
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[6].tangent.z
-      value: -3.845017
+      value: -3.743832
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[7].tangent.x
-      value: 2.096465
+      value: 2.041295
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[7].tangent.y
@@ -1518,35 +1518,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[7].tangent.z
-      value: 0.1003528
+      value: 0.09771194
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[8].tangent.x
-      value: 0.4152425
+      value: 0.4043151
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[8].tangent.y
-      value: 0.0000007479632
+      value: 0.0000007282799
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[8].tangent.z
-      value: 0.3494521
+      value: 0.340256
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[9].tangent.x
-      value: 0.2362589
+      value: 0.2300415
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[9].tangent.y
-      value: 0.0000004526874
+      value: 0.0000004407746
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[9].tangent.z
-      value: -0.7913366
+      value: -0.7705119
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[0].position.x
-      value: -6.534891
+      value: -6.517657
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[0].position.y
@@ -1554,27 +1554,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[0].position.z
-      value: 6.913754
+      value: 6.88131
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[10].tangent.x
-      value: 0.2609535
+      value: 0.2540863
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[10].tangent.y
-      value: 0.0000001895777
+      value: 0.0000001845888
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[10].tangent.z
-      value: 0.01193129
+      value: 0.01161731
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[11].tangent.x
-      value: 0.6050681
+      value: 0.5891452
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[11].tangent.y
-      value: 0.0000002998914
+      value: 0.0000002919995
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[11].tangent.z
@@ -1582,7 +1582,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[12].tangent.x
-      value: -0.1518331
+      value: -0.1478375
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[12].tangent.y
@@ -1590,11 +1590,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[12].tangent.z
-      value: 0.7232417
+      value: 0.704209
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[13].tangent.x
-      value: -0.01032671
+      value: -0.01005495
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[13].tangent.y
@@ -1602,35 +1602,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[13].tangent.z
-      value: 0.6017687
+      value: 0.5859327
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[14].tangent.x
-      value: 0.1153303
+      value: 0.1122953
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[14].tangent.y
-      value: 0.0000002716984
+      value: 0.0000002645484
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[14].tangent.z
-      value: 0.7146634
+      value: 0.6958565
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[15].tangent.x
-      value: -0.624311
+      value: -0.6078817
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[15].tangent.y
-      value: 0.0000001839519
+      value: 0.0000001791111
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[15].tangent.z
-      value: 0.0259177
+      value: 0.02523565
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[16].tangent.x
-      value: -0.623684
+      value: -0.6072713
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[16].tangent.y
@@ -1638,11 +1638,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[16].tangent.z
-      value: 0.007313942
+      value: 0.00712147
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[17].tangent.x
-      value: -0.5802674
+      value: -0.5649972
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[17].tangent.y
@@ -1650,23 +1650,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[17].tangent.z
-      value: -0.007108378
+      value: -0.006921316
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[18].tangent.x
-      value: -0.6067345
+      value: -0.5907678
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[18].tangent.y
-      value: 0.0000002150199
+      value: 0.0000002093615
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[18].tangent.z
-      value: 0.6227192
+      value: 0.6063319
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[19].tangent.x
-      value: -0.4330733
+      value: -0.4216766
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[19].tangent.y
@@ -1674,11 +1674,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[19].tangent.z
-      value: -0.01581867
+      value: -0.01540239
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[1].position.x
-      value: -6.501516
+      value: -6.48516
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[1].position.y
@@ -1686,27 +1686,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[1].position.z
-      value: 5.350804
+      value: 5.359491
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[20].tangent.x
-      value: -0.003931133
+      value: -0.003827682
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[20].tangent.z
-      value: -0.4942698
+      value: -0.4812627
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[21].tangent.x
-      value: -0.003931133
+      value: -0.003827682
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[21].tangent.z
-      value: -0.4942698
+      value: -0.4812627
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[2].position.x
-      value: -7.023523
+      value: -6.99343
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[2].position.y
@@ -1714,11 +1714,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[2].position.z
-      value: 4.390675
+      value: 4.424629
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[3].position.x
-      value: -7.909967
+      value: -7.856547
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[3].position.y
@@ -1726,11 +1726,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[3].position.z
-      value: 4.390674
+      value: 4.424628
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[4].position.x
-      value: -8.427806
+      value: -8.360759
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[4].position.y
@@ -1738,11 +1738,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[4].position.z
-      value: 3.547809
+      value: 3.603943
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[5].position.x
-      value: -8.427806
+      value: -8.360759
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[5].position.y
@@ -1750,11 +1750,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[5].position.z
-      value: 1.962381
+      value: 2.060237
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[6].position.x
-      value: -11.84597
+      value: -11.68897
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[6].position.y
@@ -1762,11 +1762,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[6].position.z
-      value: -2.766598
+      value: -2.544295
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[7].position.x
-      value: -7.32395
+      value: -7.285951
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[7].position.y
@@ -1774,11 +1774,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[7].position.z
-      value: -7.219469
+      value: -6.879985
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[8].position.x
-      value: -3.917464
+      value: -3.96911
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[8].position.y
@@ -1786,11 +1786,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[8].position.z
-      value: -5.942189
+      value: -5.636318
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[9].position.x
-      value: -2.805299
+      value: -2.886212
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[9].position.y
@@ -1798,11 +1798,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[9].position.z
-      value: -6.242804
+      value: -5.929022
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[10].position.x
-      value: -2.115609
+      value: -2.214672
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[10].position.y
@@ -1810,11 +1810,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[10].position.z
-      value: -7.391324
+      value: -7.047318
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[11].position.x
-      value: -0.8787462
+      value: -1.010358
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[11].position.y
@@ -1822,11 +1822,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[11].position.z
-      value: -7.391324
+      value: -7.047318
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[12].position.x
-      value: -0.3341967
+      value: -0.480139
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[12].position.y
@@ -1834,11 +1834,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[12].position.z
-      value: -6.217274
+      value: -5.904164
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[13].position.x
-      value: -0.716538
+      value: -0.8524187
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[13].position.y
@@ -1846,11 +1846,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[13].position.z
-      value: -3.522091
+      value: -3.279907
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[14].position.x
-      value: -0.2604281
+      value: -0.4083117
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[14].position.y
@@ -1858,11 +1858,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[14].position.z
-      value: -0.4009676
+      value: -0.2409181
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[15].position.x
-      value: -0.9163336
+      value: -1.046957
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[15].position.y
@@ -1870,11 +1870,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[15].position.z
-      value: 0.7271609
+      value: 0.8575227
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[16].position.x
-      value: -2.086642
+      value: -2.186467
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[16].position.y
@@ -1882,11 +1882,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[16].position.z
-      value: 0.7128659
+      value: 0.8436039
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[17].position.x
-      value: -3.251092
+      value: -3.320274
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[17].position.y
@@ -1894,11 +1894,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[17].position.z
-      value: -0.7741649
+      value: -0.6042945
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[18].position.x
-      value: -4.458815
+      value: -4.496215
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[18].position.y
@@ -1906,11 +1906,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[18].position.z
-      value: 0.1234818
+      value: 0.26973
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[19].position.x
-      value: -5.832978
+      value: -5.834215
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[19].position.y
@@ -1918,11 +1918,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[19].position.z
-      value: 0.9485508
+      value: 1.073087
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[20].position.x
-      value: -6.463299
+      value: -6.447949
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[20].position.y
@@ -1930,11 +1930,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[20].position.z
-      value: 0.0399646
+      value: 0.1884106
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[21].position.x
-      value: -6.46723
+      value: -6.451777
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[21].position.y
@@ -1942,7 +1942,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4218277215628848361, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Waypoints.Array.data[21].position.z
-      value: -2.399053
+      value: -2.186422
       objectReference: {fileID: 0}
     - target: {fileID: 7123411798830882919, guid: 2e699617314042d4287855685effa172, type: 3}
       propertyPath: m_Name
@@ -2065,6 +2065,7 @@ MonoBehaviour:
   _fingerOffsetPosition: {x: 200, y: -100, z: 0}
   _clickHand: {fileID: 769937591}
   _fingerTargetBlock: {fileID: 634860104}
+  _fingerScale: 0.7
   _uiCanvas: {fileID: 400333407}
   _worldCamera: {fileID: 1045437035}
   _startScreen: {fileID: 1129230109}

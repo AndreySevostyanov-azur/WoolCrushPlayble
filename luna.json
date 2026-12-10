@@ -19366,11 +19366,11 @@
                     },
                     {
                         "name": "pixelWidth#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "pixelHeight#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "aspect#set",
@@ -42207,6 +42207,14 @@
                     {
                         "name": "UpdateDragonPathFit",
                         "excluded": false
+                    },
+                    {
+                        "name": "GetFingerUiScale",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryGetFingerAnchoredPosition",
+                        "excluded": false
                     }
                 ]
             },
@@ -43929,10 +43937,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "IsHorizontallyVisible",
-                        "excluded": false
-                    },
-                    {
                         "name": "$ctor1",
                         "excluded": false
                     },
@@ -44989,19 +44993,19 @@
                         "excluded": false
                     },
                     {
-                        "name": "FitIfScreenChanged",
-                        "excluded": false
-                    },
-                    {
                         "name": "Fit",
                         "excluded": false
                     },
                     {
-                        "name": "GetTrackScaleRelativeToAuthored",
+                        "name": "TryUpdateAnchorOnPathPlane",
                         "excluded": false
                     },
                     {
-                        "name": "TryUpdateAnchorOnPathPlane",
+                        "name": "FitIfChanged",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryGetTrackScaleRelativeToAuthored",
                         "excluded": false
                     }
                 ]
