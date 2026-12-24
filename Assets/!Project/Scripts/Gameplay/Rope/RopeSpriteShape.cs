@@ -63,6 +63,10 @@ namespace AzurGames.Wool.Gameplay.Rope
         //private SplineTools _spline;
         private Camera _camera;
         private float _prevColorOffset = -9999f;
+        private Transform _pendingStart;
+        private Vector3 _pendingEndWorld;
+        private bool _hasPending;
+        private bool _hasDrawn;
 
         public void SetColorOffsetConfig(Playeble.Scripts.Gameplay.RopeColorOffsetConfig config)
         {
@@ -170,35 +174,90 @@ namespace AzurGames.Wool.Gameplay.Rope
             }
         }
 
-        public void UpdateRope(Vector3 startWorld, Vector3 endWorld)
+        /// <summary>
+        /// Queues the rope ends; the line is rebuilt in LateUpdate. SlotView.Update scales the spool
+        /// (appear animation, this rect included) after the ECS systems in the same frame, so points
+        /// computed right here would use last frame's matrix and the rope end would miss the scale for a frame.
+        /// </summary>
+        public void UpdateRope(Transform startAnchor, Vector3 endWorld)
+        {
+            _pendingStart = startAnchor;
+            _pendingEndWorld = endWorld;
+            _hasPending = startAnchor != null;
+
+            // Nothing is drawn before LateUpdate has built correct points for this activation.
+            if (!_hasDrawn && _line != null)
+            {
+                _line.enabled = false;
+            }
+        }
+
+        private void OnEnable()
+        {
+            _hasDrawn = false;
+            _hasPending = false;
+            if (_line != null)
+            {
+                _line.enabled = false;
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (!_hasPending)
+                return;
+
+            _hasPending = false;
+            if (_pendingStart == null)
+                return;
+
+            Rebuild(_pendingStart.position, _pendingEndWorld);
+        }
+
+        private void Rebuild(Vector3 startWorld, Vector3 endWorld)
         {
             if (_camera == null || _line == null || _ropeRect == null)
                 return;
 
-            var startScreen = _camera.WorldToScreenPoint(startWorld);
-            var endScreen = _camera.WorldToScreenPoint(endWorld);
+            // Spool appear animation starts from zero X scale: the rect has no inverse yet.
+            var lossy = _ropeRect.lossyScale;
+            if (Mathf.Abs(lossy.x) < 1e-5f || Mathf.Abs(lossy.y) < 1e-5f)
+            {
+                if (!_hasDrawn)
+                    _line.enabled = false;
+                return;
+            }
 
-            if (startScreen.z <= 0f || endScreen.z <= 0f)
+            var startScreen = _camera.WorldToScreenPoint(startWorld);
+            if (startScreen.z <= 0f)
             {
                 _line.enabled = false;
                 return;
             }
 
-            _line.enabled = true;
-
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                _ropeRect, startScreen, _camera, out Vector2 startLocal2D);
-
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                _ropeRect, endScreen, _camera, out Vector2 endLocal2D);
-
+            Vector2 startLocal2D;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_ropeRect, startScreen, _camera, out startLocal2D);
             Vector3 startLocal = new Vector3(startLocal2D.x, startLocal2D.y, 0f);
+
+            var endScreen = _camera.WorldToScreenPoint(endWorld);
+            if (endScreen.z <= 0f)
+            {
+                _line.enabled = false;
+                return;
+            }
+
+            Vector2 endLocal2D;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_ropeRect, endScreen, _camera, out endLocal2D);
             Vector3 endLocal = new Vector3(endLocal2D.x, endLocal2D.y, 0f);
 
             Vector3 diff = endLocal - startLocal;
             float length = diff.magnitude;
             if (length < 0.1f)
+            {
+                if (!_hasDrawn)
+                    _line.enabled = false;
                 return;
+            }
 
             float lengthFactor01 = Mathf.InverseLerp(_minLengthForWave, _maxLengthForWave, length);
             float lengthAmplitudeFactor = Mathf.Lerp(_minAmplitudeFactor, _maxAmplitudeFactor, lengthFactor01);
@@ -256,6 +315,8 @@ namespace AzurGames.Wool.Gameplay.Rope
             var points = BuildSmoothedPoints(controlPoints, _smoothSubdivisions);
             _line.positionCount = points.Length;
             _line.SetPositions(points);
+            _line.enabled = true;
+            _hasDrawn = true;
         }
 
         private static Vector3[] BuildSmoothedPoints(Vector3[] controlPoints, int subdivisions)

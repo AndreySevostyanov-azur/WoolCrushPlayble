@@ -5,33 +5,34 @@ namespace Playeble.Scripts.Gameplay.Dragon
     [CreateAssetMenu(menuName = "Playable/Dragon/Variable Acceleration", fileName = "DragonVariableAccelerationSettings")]
     public sealed class VariableAccelerationSettings : ScriptableObject
     {
-        [Header("Step multipliers (no smoothing)")]
-        [Min(0f)] [SerializeField] private float _accelerationUntilDistance = 2f;
-        [Min(0f)] [SerializeField] private float _accelerationMultiplier = 1.35f;
+        [Header("Start zone (как в WoolCrush)")]
+        [Tooltip("Скорость в начале пути, % от базовой")]
+        [Min(0f)] [SerializeField] private float _startingMultiplierPercent = 600f;
+        [Tooltip("До какой доли пути действует стартовая скорость, % от длины пути")]
+        [Range(0f, 100f)] [SerializeField] private float _startingThresholdPercent = 50f;
 
-        [Min(0f)] [SerializeField] private float _decelerationRemainingDistance = 2f;
-        [Min(0f)] [SerializeField] private float _decelerationMultiplier = 0.6f;
+        [Header("Finish zone")]
+        [Tooltip("Скорость в конце пути, % от базовой")]
+        [Min(0f)] [SerializeField] private float _finishingMultiplierPercent = 50f;
+        [Tooltip("С какой доли пути действует замедление, % от длины пути")]
+        [Range(0f, 100f)] [SerializeField] private float _finishingThresholdPercent = 87f;
+
+        [Header("Gradual acceleration")]
+        [Tooltip("Множитель скорости, когда поле пустое, % (100 = без ускорения)")]
+        [Min(0f)] [SerializeField] private float _gradualMaxPercent = 130f;
 
         [Header("Hard stop")]
-        [Min(0f)] [SerializeField] private float _endStopDistance = 0.01f;
+        [Min(0f)] [SerializeField] private float _endStopDistance = 1f;
 
-        public float AccelerationUntilDistance => _accelerationUntilDistance;
-        public float AccelerationMultiplier => _accelerationMultiplier;
-        public float DecelerationRemainingDistance => _decelerationRemainingDistance;
-        public float DecelerationMultiplier => _decelerationMultiplier;
         public float EndStopDistance => _endStopDistance;
 
-        private void OnValidate()
+        /// <summary>WoolCrush AccelerationModes.Start: голова ещё не прошла стартовый порог пути.</summary>
+        public bool IsInStartZone(float distance, float pathLength)
         {
-            if (_accelerationUntilDistance < 0f) _accelerationUntilDistance = 0f;
-            if (_accelerationMultiplier < 0f) _accelerationMultiplier = 0f;
-
-            if (_decelerationRemainingDistance < 0f) _decelerationRemainingDistance = 0f;
-            if (_decelerationMultiplier < 0f) _decelerationMultiplier = 0f;
-            if (_endStopDistance < 0f) _endStopDistance = 0f;
+            return pathLength > 0.0001f && distance < pathLength * _startingThresholdPercent * 0.01f;
         }
 
-        public float EvaluateSpeed(float baseSpeed, float distance, float pathLength)
+        public float EvaluateSpeed(float baseSpeed, float distance, float pathLength, float boardRemaining01, float stopRemaining)
         {
             if (baseSpeed < 0f) baseSpeed = 0f;
             if (pathLength <= 0.0001f)
@@ -39,34 +40,24 @@ namespace Playeble.Scripts.Gameplay.Dragon
                 return baseSpeed;
             }
 
-            if (distance < 0f) distance = 0f;
-            if (distance > pathLength) distance = pathLength;
-
-            var remaining = pathLength - distance;
-            if (_endStopDistance > 0f && remaining <= _endStopDistance)
+            distance = Mathf.Clamp(distance, 0f, pathLength);
+            if (stopRemaining > 0f && pathLength - distance <= stopRemaining)
             {
                 return 0f;
             }
 
-            var speed = baseSpeed;
-
-            if (_accelerationMultiplier > 0f
-                && _accelerationUntilDistance > 0f
-                && distance < _accelerationUntilDistance)
+            var zoneMultiplier = 1f;
+            if (distance < pathLength * _startingThresholdPercent * 0.01f)
             {
-                speed *= _accelerationMultiplier;
+                zoneMultiplier = _startingMultiplierPercent * 0.01f;
+            }
+            else if (distance >= pathLength * _finishingThresholdPercent * 0.01f)
+            {
+                zoneMultiplier = _finishingMultiplierPercent * 0.01f;
             }
 
-            if (_decelerationMultiplier > 0f
-                && _decelerationRemainingDistance > 0f
-                && remaining <= _decelerationRemainingDistance)
-            {
-                speed *= _decelerationMultiplier;
-            }
-
-            if (speed < 0f) speed = 0f;
-            return speed;
+            var gradual = Mathf.Lerp(_gradualMaxPercent * 0.01f, 1f, Mathf.Clamp01(boardRemaining01));
+            return baseSpeed * zoneMultiplier * gradual;
         }
     }
 }
-

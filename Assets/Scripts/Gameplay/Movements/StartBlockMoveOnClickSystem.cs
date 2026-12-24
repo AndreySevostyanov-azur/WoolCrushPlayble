@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using AzurGames.Wool.Gameplay;
 using Leopotam.EcsLite;
 using Playeble.Scripts.Gameplay.Dragon;
@@ -32,6 +33,10 @@ namespace Playeble.Scripts.Gameplay.Movements
         private EcsPool<ReelSlotViewRef> _slotViewPool;
         private EcsPool<ReelSlotState> _slotStatePool;
 
+        // Блоки, уже уезжающие в слот. Как в WoolCrush (ClearObstructionsSystem):
+        // такой блок перестаёт быть помехой сразу после нажатия на него, а не по прибытии в слот.
+        private readonly HashSet<DragonColorBlock> _leavingBlocks = new HashSet<DragonColorBlock>();
+
         public void Init(IEcsSystems systems)
         {
             _world = systems.GetWorld();
@@ -65,6 +70,26 @@ namespace Playeble.Scripts.Gameplay.Movements
             var moveDense = _blockMovePool.GetRawDenseItems();
             var moveSparse = _blockMovePool.GetRawSparseItems();
 
+            _leavingBlocks.Clear();
+            if (clickCount > 0)
+            {
+                for (var i = 0; i < blockCount; i++)
+                {
+                    var e = blockEntities[i];
+                    if (e < 0 || e >= moveSparse.Length || e >= viewSparse.Length)
+                    {
+                        continue;
+                    }
+
+                    var mIdx = moveSparse[e];
+                    var vIdx = viewSparse[e];
+                    if (mIdx > 0 && vIdx > 0 && moveDense[mIdx].MoveType == BlockMoveType.ToSlot && viewDense[vIdx].Block != null)
+                    {
+                        _leavingBlocks.Add(viewDense[vIdx].Block);
+                    }
+                }
+            }
+
             var assignedEntities = _slotAssigned.GetRawEntities();
             var assignedCount = _slotAssigned.GetEntitiesCount();
             var assignedDense = _assignedBlockPool.GetRawDenseItems();
@@ -93,6 +118,9 @@ namespace Playeble.Scripts.Gameplay.Movements
                     }
                 }
             }
+
+            var playEntrance = false;
+            var playNoSlot = false;
 
             for (var i = 0; i < clickCount; i++)
             {
@@ -172,6 +200,7 @@ namespace Playeble.Scripts.Gameplay.Movements
                     move.PathIndex = 0;
                     move.PathCount = 0;
                     move.CachedBlockerPoint = blocker.Point;
+                    move = WithRebound(move, blocker.Block, blocker.CenterDistance);
                     moveDense[moveIdx] = move;
                     continue;
                 }
@@ -193,6 +222,7 @@ namespace Playeble.Scripts.Gameplay.Movements
                     move.PathIndex = 0;
                     move.PathCount = 0;
                     moveDense[moveIdx] = move;
+                    playEntrance = true;
                     continue;
                 }
 
@@ -234,17 +264,41 @@ namespace Playeble.Scripts.Gameplay.Movements
                         move.PathIndex = 0;
                         move.PathCount = 0;
                         moveDense[moveIdx] = move;
+                        playEntrance = true;
                         continue;
                     }
                 }
 
-                // 4) No empty slot - go to boundary point and return.
-                move.MoveType = BlockMoveType.ToBlocker;
-                move.TargetSlotIndex = -1;
-                move.PathIndex = 0;
-                move.PathCount = 0;
-                move.CachedBlockerPoint = blocker.Point; // boundary fallback
-                moveDense[moveIdx] = move;
+                // 4) Свободного слота нет: как в WoolCrush блок остаётся на месте,
+                // а слоты показывают отклик "нет места".
+                playNoSlot = true;
+            }
+
+            if (playEntrance && _ctx != null)
+            {
+                _ctx.PlaySfx(Playeble.Scripts.Gameplay.Audio.SfxType.BlockEntrance);
+            }
+
+            if (playNoSlot)
+            {
+                PlayNoSlotFeedback();
+            }
+        }
+
+        private void PlayNoSlotFeedback()
+        {
+            var slots = _ctx != null ? _ctx.ReelSlots : null;
+            if (slots == null)
+            {
+                return;
+            }
+
+            for (var i = 0; i < slots.Length; i++)
+            {
+                if (slots[i] != null && slots[i].gameObject.activeInHierarchy)
+                {
+                    slots[i].PlayNotEnoughSpace();
+                }
             }
         }
 
@@ -372,6 +426,16 @@ namespace Playeble.Scripts.Gameplay.Movements
         {
             public bool Found;
             public Vector3 Point;
+            public DragonColorBlock Block;
+            public float CenterDistance;
+        }
+
+        private static BlockMoveData WithRebound(BlockMoveData move, DragonColorBlock blocker, float total)
+        {
+            move.ReboundBlocker = blocker;
+            move.ReboundTotal = total;
+            move.ReboundTraveled = 0f;
+            return move;
         }
 
         private BlockerResult GetForwardBlockerOrBoundary(BlockViewRef self, Vector3 startPos, Vector3 forward, bool hasBorders, GameBordersComponent borders)
@@ -413,7 +477,7 @@ namespace Playeble.Scripts.Gameplay.Movements
                 for (var i = 0; i < blockers.Length; i++)
                 {
                     var other = blockers[i];
-                    if (other == null)
+                    if (other == null || _leavingBlocks.Contains(other))
                     {
                         continue;
                     }
@@ -462,6 +526,9 @@ namespace Playeble.Scripts.Gameplay.Movements
             if (bestBlock != null)
             {
                 result.Found = true;
+                result.Block = bestBlock;
+                var centerDelta = bestBounds.center - startPos;
+                result.CenterDistance = new Vector3(centerDelta.x, 0f, centerDelta.z).magnitude;
 
                 // Move straight forward to the collision point (no diagonal to center).
                 if (!TryGetCollisionPointXZ(startPos, forwardXZ, bestBounds, hasSelfBounds, selfBounds, out result.Point))
@@ -586,9 +653,11 @@ namespace Playeble.Scripts.Gameplay.Movements
                 return false;
             }
 
-            const float collisionInset = 1f;
-            var tEntry = Mathf.Max(tMin, 0f);
-            var t = Mathf.Min(tEntry + collisionInset, tMax);
+            // Как в WoolCrush: блок едет ровно до касания поверхности блокера
+            // (без захода внутрь). Удар засчитывается в BlockPathMoveSystem
+            // по достижению этой точки. Если блоки уже вплотную (tMin <= 0),
+            // точка = старт: блок не сдвигается, только толкает блокер.
+            var t = Mathf.Max(tMin, 0f);
             point = new Vector3(startPos.x + dir.x * t, startPos.y, startPos.z + dir.z * t);
             return true;
         }

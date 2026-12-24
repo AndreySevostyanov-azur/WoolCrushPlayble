@@ -22,16 +22,20 @@ namespace Playeble.Scripts
         [SerializeField] private Vector3 _fingerOffsetPosition;
         [SerializeField] private Transform _clickHand;
         [SerializeField] private Transform _fingerTargetBlock;
+        [Tooltip("Размер пальца относительно заданного в сцене. Палец масштабируется вокруг точки блока, кончик остаётся на блоке")]
+        [Range(0.3f, 1.5f)] [SerializeField] private float _fingerScale = 0.7f;
         [SerializeField] private Canvas _uiCanvas;
         [SerializeField] private Camera _worldCamera;
         [SerializeField] private GameObject _startScreen;
         [SerializeField] private EndScreenView _endScreenView;
         [SerializeField] private AudioSource _ambient;
+        private bool _dragonEntrancePlayed;
 
         [Header("Зона смотки")]
         [LunaPlaygroundField("Зона смотки %", 0, "Игровое поле")]
         [Range(0f, 100f)]
-        [SerializeField] private float _windZonePercent = 50f;
+        [Tooltip("Чешуйка сматывается, только если её центр ниже этой доли высоты экрана (WoolCrush NoBoostThreshold Basic 1 = 89)")]
+        [SerializeField] private float _windZonePercent = 89f;
         [SerializeField] private RectTransform _windZoneLine;
 
         [Header("Эффект коллизии блоков")]
@@ -43,6 +47,8 @@ namespace Playeble.Scripts
         
         [Header("Dragon (LeoECSLite)")] [SerializeField]
         private CinemachinePath _dragonPath;
+        [Tooltip("UI image of the track the dragon path was drawn over (LevelField). Empty = found by name.")]
+        [SerializeField] private RectTransform _dragonTrack;
         
         [SerializeField] private Transform _dragonRoot;
         [SerializeField] private DragonHeadView _dragonHeadPrefab;
@@ -64,6 +70,10 @@ namespace Playeble.Scripts
         [Header("Blocks (source of turns/colors)")] [SerializeField]
         private DragonColorBlock[] _blocks;
 
+        [Header("Генерация цветов (WoolCrush, пресеты уровня Basic_1)")]
+        [SerializeField] private BlockColorSettings _blockColors = new BlockColorSettings();
+        [SerializeField] private DragonColorSettings _dragonColors = new DragonColorSettings();
+
         [Header("Field borders")] [Min(0f)] [SerializeField]
         private float _fieldBordersOffset = 0f;
 
@@ -73,10 +83,33 @@ namespace Playeble.Scripts
         [SerializeField] private SpoolSpriteConfig _spoolSpriteConfig;
         [SerializeField] private RopeColorOffsetConfig _ropeColorOffsetConfig;
         [Min(0.01f)] [SerializeField] private float _windSecondsPerScale = 0.35f;
+        [Tooltip("Время смотки одной чешуйки, когда блоков на поле не осталось (WoolCrush BoostedUnwindDuration)")]
+        [Min(0.01f)] [SerializeField] private float _boostedWindSecondsPerScale = 0.2f;
+
+        [Header("Kitten")]
+        [Tooltip("Котёнок в конце пути. Пусто — ищется в сцене; если его нет, проигрыш сразу при достижении конца")]
+        [SerializeField] private Playeble.Scripts.Gameplay.Kitten.KittenView _kitten;
+        [Tooltip("Пауза перед экраном конца, чтобы была видна реакция котёнка")]
+        [Min(0f)] [SerializeField] private float _endScreenDelay = 1f;
         [Min(0.01f)] [SerializeField] private float _dragonRebukeDuration = 0.08f;
 
         [Header("Blocks movement")] [Min(0f)] [SerializeField]
-        private float _blockMoveSpeed = 8f;
+        private float _blockMoveSpeed = 26f;
+
+        [Header("Feel (кривые из WoolCrush)")]
+        [SerializeField] private HermiteCurve _dragonPullCurve = new HermiteCurve(new[]
+        {
+            new HermiteKey(0.43611145f, -0.004760742f, 0f),
+            new HermiteKey(1f, 1f, 2f)
+        });
+
+        [SerializeField] private HermiteCurve _blockReboundCurve = new HermiteCurve(new[]
+        {
+            new HermiteKey(0f, -0.0023498535f, 0.1123518f),
+            new HermiteKey(1f, 1f, -2.5471685f)
+        });
+
+        [SerializeField] private Vector2 _blockReboundSpeedMultiplier = new Vector2(1f, 10f);
 
         public bool IsPaused { get; set; }
         private bool IsActive { get; set; }
@@ -88,9 +121,15 @@ namespace Playeble.Scripts
         private float _time;
         private bool _alreadyPaused;
         private bool _gameFinished;
+        private Playeble.Scripts.Gameplay.Dragon.DragonPathUiFitter _dragonPathFitter;
+        private float _endScreenTimer = -1f;
         private Vector3 _fingerStartPosition;
         private Vector2 _fingerStartAnchoredPosition;
+        private Vector2 _fingerBaseSize;
         private RectTransform _clickHandRect;
+        private Canvas _fingerCanvas;
+        private RectTransform _fingerScalerRect;
+        private float _fingerReferenceHeight;
 
         private readonly List<Type> _gameplaySystemsTypes = new List<Type>();
         private readonly List<Type> _collisionSystemsTypes = new List<Type>();
@@ -107,6 +146,18 @@ namespace Playeble.Scripts
             if (_clickHandRect != null)
             {
                 _fingerStartAnchoredPosition = _clickHandRect.anchoredPosition;
+                _fingerBaseSize = _clickHandRect.sizeDelta;
+
+                var handCanvas = _clickHandRect.GetComponentInParent<Canvas>();
+                _fingerCanvas = handCanvas != null ? handCanvas.rootCanvas : null;
+                var scaler = _fingerCanvas != null ? _fingerCanvas.GetComponent<CanvasScaler>() : null;
+                if (scaler != null
+                    && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize
+                    && scaler.referenceResolution.y > 0f)
+                {
+                    _fingerScalerRect = scaler.transform as RectTransform;
+                    _fingerReferenceHeight = scaler.referenceResolution.y;
+                }
             }
             else if (_clickHand != null)
             {
@@ -187,6 +238,7 @@ namespace Playeble.Scripts
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonVariableAccelerationSystem>(BindType.Game);
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonMoveAlongPathSystem>(BindType.Game);
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonGrowSpawnSystem>(BindType.Game);
+            BindSystem<Playeble.Scripts.Gameplay.Kitten.KittenSystem>(BindType.Game);
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonGameEndSystem>(BindType.Game);
             BindSystem<Playeble.Scripts.Gameplay.Dragon.DragonEventCleanupSystem>(BindType.Game);
             BindSystem<ReelSlotsInitSystem>(BindType.Game);
@@ -194,6 +246,7 @@ namespace Playeble.Scripts
             BindSystem<BlockPathMoveSystem>(BindType.Game);
             BindSystem<AssignReelToFirstEmptySlotSystem>(BindType.Game);
             BindSystem<DragonAnimationSystem>(BindType.Game);
+            BindSystem<AutoWinSystem>(BindType.Game);
             BindSystem<ReelWindSystem>(BindType.Game);
             BindSystem<ReelSlotSyncViewSystem>(BindType.Game);
             BindSystem<BlockClickEventCleanupSystem>(BindType.Game);
@@ -262,7 +315,39 @@ namespace Playeble.Scripts
             SetupLevel();
 
             var scaleColors = _dragonScaleColors;
+            List<GameContext.DragonScaleColorSlot> generatedSlots = null;
+            var generatedTurns = 0;
             if (_blocks != null && _blocks.Length > 0)
+            {
+                var tutorialBlock = ResolveTutorialBlock();
+
+                // WoolCrush BoxPainterSystem: цвета блоков (переопределяют случайный цвет из Awake).
+                if (_blockColors != null && _blockColors.Enabled)
+                {
+                    BlockColorPainter.Paint(_blocks, _blockColors);
+                }
+
+                // WoolCrush DragonPainterSystem: порядок цветов дракона по симуляции разбора поля.
+                if (_dragonColors != null && _dragonColors.Enabled)
+                {
+                    generatedSlots = DragonColorGenerator.Generate(_blocks, tutorialBlock, _dragonColors, out generatedTurns);
+                }
+            }
+
+            if (generatedSlots != null)
+            {
+                for (var i = 0; i < _blocks.Length; i++)
+                {
+                    if (_blocks[i] != null)
+                    {
+                        _blocks[i].ApplyVisual();
+                    }
+                }
+
+                _dragonBodySegmentsCount = Mathf.Max(0, generatedTurns);
+                scaleColors = generatedSlots.ToArray();
+            }
+            else if (_blocks != null && _blocks.Length > 0)
             {
                 var tutorialBlock = ResolveTutorialBlock();
 
@@ -362,9 +447,30 @@ namespace Playeble.Scripts
                 _windZoneLine,
                 _blockCollisionEffectPrefab,
                 _blockCollisionEffectLifetime,
-                _blockCollisionEffectOffset);
+                _blockCollisionEffectOffset,
+                _dragonPullCurve,
+                _blockReboundCurve,
+                _blockReboundSpeedMultiplier,
+                _ambient != null ? _ambient.GetComponent<Playeble.Scripts.Gameplay.Audio.GameAudio>() : null);
 
             _gameContext.GameEnd += GameEnd;
+            _gameContext.BoostedWindSecondsPerScale = _boostedWindSecondsPerScale;
+            _gameContext.WindZoneHeight01 = Mathf.Clamp01(_windZonePercent / 100f);
+            _gameContext.Kitten = _kitten != null
+                ? _kitten
+                : FindObjectOfType<Playeble.Scripts.Gameplay.Kitten.KittenView>();
+
+            // WoolCrush SplineRebuilder: fit the path (and the kitten at its end) to the track image for this screen.
+            _dragonPathFitter = Playeble.Scripts.Gameplay.Dragon.DragonPathUiFitter.Create(_dragonPath, _dragonTrack, _worldCamera);
+            if (_dragonPathFitter != null)
+            {
+                if (_gameContext.Kitten != null)
+                {
+                    _dragonPathFitter.AddFollower(_gameContext.Kitten.transform);
+                }
+
+                _dragonPathFitter.Refit();
+            }
             
             var configGame = new EcsWorld.Config
             {
@@ -422,11 +528,15 @@ namespace Playeble.Scripts
 
         public void Update()
         {
-            if(_gameFinished)
+            if (_gameFinished)
+            {
+                TickEndScreen();
                 return;
+            }
             
             UpdateFingerPosition();
-            
+            UpdateDragonPathFit();
+
             if (!IsPaused)
             {
                 if (IsActive)
@@ -445,33 +555,85 @@ namespace Playeble.Scripts
             
             if (Input.touchCount > 0)
             {
-                if (!_ambient.isPlaying)
-                {
-                    _ambient.Play();
-                }
+                StartAmbientOnce();
                 IsPaused = false;
                 _startScreen.gameObject.SetActive(false);
                 _alreadyPaused = true;
             }
             if (Input.GetMouseButtonDown(0))
             {
-                if (!_ambient.isPlaying)
-                {
-                    _ambient.Play();
-                }
+                StartAmbientOnce();
                 IsPaused = false;
                 _startScreen.gameObject.SetActive(false);
                 _alreadyPaused = true;
             }
         }
 
-        private void GameEnd()
+        private void UpdateDragonPathFit()
         {
-            _endScreenView.gameObject.SetActive(true);
-            IsPaused = true;
-            _gameFinished = true;
+            if (_dragonPathFitter == null)
+            {
+                return;
+            }
+
+            // The canvas can settle or be resized by the ad container at any time: re-fit whenever the measured
+            // canvas scale or the track anchor changed.
+            _dragonPathFitter.FitIfChanged();
         }
 
+        private void StartAmbientOnce()
+        {
+            if (_ambient == null || _ambient.isPlaying)
+            {
+                return;
+            }
+
+            _ambient.Play();
+
+            // В WoolCrush звук появления дракона идёт на старте уровня.
+            // В плейбле звук возможен только после первого тапа, поэтому здесь.
+            if (!_dragonEntrancePlayed && _gameContext != null)
+            {
+                _dragonEntrancePlayed = true;
+                _gameContext.PlaySfx(Playeble.Scripts.Gameplay.Audio.SfxType.DragonEntrance);
+            }
+        }
+
+        private void GameEnd()
+        {
+            if (_ambient != null)
+            {
+                _ambient.Stop();
+            }
+
+            IsPaused = true;
+            _gameFinished = true;
+            _endScreenTimer = _endScreenDelay;
+            TickEndScreen();
+        }
+
+        private void TickEndScreen()
+        {
+            if (_endScreenTimer < 0f)
+            {
+                return;
+            }
+
+            _endScreenTimer -= Time.deltaTime;
+            if (_endScreenTimer <= 0f || _endScreenDelay <= 0f)
+            {
+                _endScreenTimer = -1f;
+                _endScreenView.gameObject.SetActive(true);
+            }
+        }
+
+        /// <summary>
+        /// Tutorial hand: pinned to the target block every frame and sized like the blocks on every screen.
+        /// The blocks are drawn by the orthographic world camera, so their size and their distance from the
+        /// screen centre are a fixed share of the screen height. The hand lives on a scaled canvas whose units
+        /// change with the aspect (Expand / match-width scalers shrink the UI on narrow screens), so its size and
+        /// offset, authored at the reference resolution, are multiplied by canvas height / reference height.
+        /// </summary>
         private void UpdateFingerPosition()
         {
             if (_clickHand == null)
@@ -479,45 +641,71 @@ namespace Playeble.Scripts
                 return;
             }
 
-            if (_fingerTargetBlock != null && _uiCanvas != null)
-            {
-                var worldCamera = _worldCamera != null ? _worldCamera : Camera.main;
-                if (worldCamera != null)
-                {
-                    var screenPoint = (Vector2)worldCamera.WorldToScreenPoint(_fingerTargetBlock.position);
-                    var canvasRect = _uiCanvas.transform as RectTransform;
-                    var canvasCamera = _uiCanvas.renderMode == RenderMode.ScreenSpaceOverlay
-                        ? null
-                        : (_uiCanvas.worldCamera != null ? _uiCanvas.worldCamera : worldCamera);
-
-                    if (canvasRect != null &&
-                        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                            canvasRect, screenPoint, canvasCamera, out var localPoint))
-                    {
-                        var offset = new Vector2(_fingerOffsetPosition.x, _fingerOffsetPosition.y);
-                        if (_clickHandRect != null)
-                        {
-                            _clickHandRect.anchoredPosition = localPoint + offset;
-                        }
-                        else
-                        {
-                            _clickHand.position = canvasRect.TransformPoint(localPoint + offset);
-                        }
-
-                        return;
-                    }
-                }
-            }
-
-            var fallbackOffset = new Vector2(_fingerOffsetPosition.x, _fingerOffsetPosition.y);
-            if (_clickHandRect != null)
-            {
-                _clickHandRect.anchoredPosition = _fingerStartAnchoredPosition + fallbackOffset;
-            }
-            else
+            if (_clickHandRect == null)
             {
                 _clickHand.position = _fingerStartPosition + _fingerOffsetPosition;
+                return;
             }
+
+            var uiScale = GetFingerUiScale();
+            // Size and offset shrink together, i.e. the hand scales around the pointed spot.
+            var handScale = uiScale * _fingerScale;
+            var offset = new Vector2(_fingerOffsetPosition.x, _fingerOffsetPosition.y) * handScale;
+            _clickHandRect.sizeDelta = _fingerBaseSize * handScale;
+
+            Vector2 anchored;
+            if (_fingerTargetBlock != null && TryGetFingerAnchoredPosition(_fingerTargetBlock.position, out anchored))
+            {
+                _clickHandRect.anchoredPosition = anchored + offset;
+                return;
+            }
+
+            // No target block: the authored spot relative to the screen centre, scaled the same way as the blocks.
+            _clickHandRect.anchoredPosition = _fingerStartAnchoredPosition * uiScale + offset;
+        }
+
+        /// <summary>Canvas units now / canvas units at the reference resolution, in terms of screen height.</summary>
+        private float GetFingerUiScale()
+        {
+            if (_fingerScalerRect == null)
+            {
+                return 1f;
+            }
+
+            var height = _fingerScalerRect.rect.height;
+            return height > 0.0001f ? height / _fingerReferenceHeight : 1f;
+        }
+
+        /// <summary>The hand's anchoredPosition that puts its pivot over the given world point.</summary>
+        private bool TryGetFingerAnchoredPosition(Vector3 worldPoint, out Vector2 anchored)
+        {
+            anchored = default(Vector2);
+            var worldCamera = _worldCamera != null ? _worldCamera : Camera.main;
+            var parent = _clickHandRect.parent as RectTransform;
+            if (worldCamera == null || parent == null)
+            {
+                return false;
+            }
+
+            var canvas = _fingerCanvas != null ? _fingerCanvas : _uiCanvas;
+            Camera canvasCamera = null;
+            if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            {
+                canvasCamera = canvas.worldCamera != null ? canvas.worldCamera : worldCamera;
+            }
+
+            var screenPoint = (Vector2)worldCamera.WorldToScreenPoint(worldPoint);
+            Vector2 local;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPoint, canvasCamera, out local))
+            {
+                return false;
+            }
+
+            // anchoredPosition is measured from the anchor reference point, local points from the parent pivot.
+            var anchor = (_clickHandRect.anchorMin + _clickHandRect.anchorMax) * 0.5f;
+            var rect = parent.rect;
+            anchored = local - new Vector2(rect.x + rect.width * anchor.x, rect.y + rect.height * anchor.y);
+            return true;
         }
         
         private void ShowBootOverlay(string message)

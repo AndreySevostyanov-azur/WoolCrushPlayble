@@ -125,17 +125,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
 
                 var headMove = headMoveDense[headMoveIdx];
                 var progress = progressDense[progressIdx];
-                var forwardStep = headMove.Speed * Time.deltaTime;
-                if (forwardStep < 0f)
-                {
-                    forwardStep = 0f;
-                }
-                progress.MaxHeadDistanceReached += forwardStep;
-                if (headMove.Distance > progress.MaxHeadDistanceReached)
-                {
-                    progress.MaxHeadDistanceReached = headMove.Distance;
-                }
-                var spawnDistance = progress.MaxHeadDistanceReached;
+                var trailing = progress.TrailingDistance;
 
                 if (!_loggedRun)
                 {
@@ -146,34 +136,42 @@ namespace Playeble.Scripts.Gameplay.Dragon
                 var spawnedThisFrame = 0;
                 while (spawnedThisFrame < MaxSpawnPerFrame
                        && progress.BodySpawned < totalBody
-                       && spawnDistance >= (progress.BodySpawned + 1) * spacing)
+                       && trailing >= spacing)
                 {
-                    var segmentIndex = progress.BodySpawned;
-                    if (!TrySpawnBodySegment(headEntity, segmentIndex, spawnDistance, spacing))
+                    var distance = trailing - spacing;
+                    var offset = headMove.Distance + progress.ActiveCompensation - distance;
+                    if (!TrySpawnBodySegment(headEntity, progress.BodySpawned, offset, distance))
                     {
                         break;
                     }
 
+                    trailing = distance;
                     progress.BodySpawned++;
                     spawnedThisFrame++;
                 }
 
                 if (!progress.TailSpawned
+                    && spawnedThisFrame == 0
                     && progress.BodySpawned >= totalBody
-                    && spawnDistance >= (totalBody + 1) * spacing)
+                    && trailing >= spacing)
                 {
-                    if (TrySpawnTailSegment(headEntity, totalBody, spawnDistance, spacing))
+                    var distance = trailing - spacing;
+                    var offset = headMove.Distance + progress.ActiveCompensation - distance;
+                    if (TrySpawnTailSegment(headEntity, totalBody, offset, distance))
                     {
+                        trailing = distance;
                         progress.TailSpawned = true;
                     }
                 }
+
+                progress.TrailingDistance = trailing;
 
                 // write back progress (no ref returns)
                 progressDense[progressIdx] = progress;
             }
         }
 
-        private bool TrySpawnBodySegment(int headEntity, int index, float headDistance, float spacing)
+        private bool TrySpawnBodySegment(int headEntity, int index, float offsetDistance, float distance)
         {
             if (_ctx.DragonBodyPrefab == null)
             {
@@ -206,7 +204,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
             SetComponent(_partPool, e, new DragonPart { Kind = DragonPartKind.Body, Index = index });
 
             var packedHead = _world.PackEntity(headEntity);
-            SetComponent(_followPool, e, new DragonFollowHead { Head = packedHead, OffsetDistance = (index + 1) * spacing });
+            SetComponent(_followPool, e, new DragonFollowHead { Head = packedHead, OffsetDistance = offsetDistance });
 
             var slot = GetColorSlot(_ctx.ScaleColors, index);
             SetComponent(_colorPool, e, new DragonScaleColor { Type = slot.Type });
@@ -215,15 +213,13 @@ namespace Playeble.Scripts.Gameplay.Dragon
             SetComponent(_markerPool, e, new DragonScaleMarkerRef { Value = marker });
 
             // initial placement (avoid 1-frame pop)
-            var distance = headDistance - (index + 1) * spacing;
-            if (distance < 0f) distance = 0f;
-            ApplyTransform(_ctx.DragonPath, distance, tr);
+            ApplyTransform(_ctx.DragonPath, Mathf.Max(0f, distance), tr);
 
             return true;
         }
 
 
-        private bool TrySpawnTailSegment(int headEntity, int index, float headDistance, float spacing)
+        private bool TrySpawnTailSegment(int headEntity, int index, float offsetDistance, float distance)
         {
             if (_ctx.DragonTailPrefab == null)
             {
@@ -255,15 +251,13 @@ namespace Playeble.Scripts.Gameplay.Dragon
             SetComponent(_partPool, e, new DragonPart { Kind = DragonPartKind.Tail, Index = index });
 
             var packedHead = _world.PackEntity(headEntity);
-            SetComponent(_followPool, e, new DragonFollowHead { Head = packedHead, OffsetDistance = (index + 1) * spacing });
+            SetComponent(_followPool, e, new DragonFollowHead { Head = packedHead, OffsetDistance = offsetDistance });
 
             var slot = GetColorSlot(_ctx.ScaleColors, index);
             SetComponent(_colorPool, e, new DragonScaleColor { Type = slot.Type });
             ApplyColorOffset(go, slot.ColorOffset);
 
-            var distance = headDistance - (index + 1) * spacing;
-            if (distance < 0f) distance = 0f;
-            ApplyTransform(_ctx.DragonPath, distance, tr);
+            ApplyTransform(_ctx.DragonPath, Mathf.Max(0f, distance), tr);
 
             return true;
         }

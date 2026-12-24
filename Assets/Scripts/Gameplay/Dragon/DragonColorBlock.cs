@@ -67,6 +67,19 @@ namespace Playeble.Scripts.Gameplay.Dragon
             get { return _blockingBlocks; }
         }
 
+        /// <summary>Цвет блока не задан вручную — его выбирает генератор (или случайный выбор в Awake).</summary>
+        public bool RandomizeColor
+        {
+            get { return _randomizeColorOnAwake; }
+        }
+
+        public void SetColor(Colors color)
+        {
+            _type = color;
+            _colorOffset = Mathf.Clamp(color.GetOffset(), 0, 9);
+            ApplyVisual();
+        }
+
 #if UNITY_EDITOR
         public void EditorSetBlockingBlocks(DragonColorBlock[] blocks)
         {

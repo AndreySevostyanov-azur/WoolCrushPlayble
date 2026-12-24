@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5987646513628894770}
   - component: {fileID: 59041573604297467}
   - component: {fileID: 361548925860772097}
+  - component: {fileID: 7429186530417765123}
   m_Layer: 0
   m_Name: Audio
   m_TagString: Untagged
@@ -152,3 +153,86 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7429186530417765123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5160915144938876331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da452690c81c406f8a9fef784c7a4c05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _voices: 8
+  _blockEntrance:
+    Clips:
+    - {fileID: 8300000, guid: db20cad7ebac2f042836388d706c4090, type: 3}
+    Volume: 0.25
+    PitchMin: 0.95
+    PitchMax: 1.05
+    Cooldown: 0
+  _blocksCollision:
+    Clips:
+    - {fileID: 8300000, guid: 10034b4608f779448a2afb9ee16b530a, type: 3}
+    Volume: 1
+    PitchMin: 1
+    PitchMax: 1
+    Cooldown: 0
+  _dragonCoil:
+    Clips:
+    - {fileID: 8300000, guid: afbe3cf355a0e084ca2db8495a80e37e, type: 3}
+    - {fileID: 8300000, guid: dc9bb8225a820284cbb0a070ade1946c, type: 3}
+    - {fileID: 8300000, guid: 00b96aaf0f9984545afa84280b1c7e1d, type: 3}
+    - {fileID: 8300000, guid: daed028e2a08d964d8ad42af7b6da8ae, type: 3}
+    - {fileID: 8300000, guid: d81c101f9bf06cc4c9996871871e27f4, type: 3}
+    - {fileID: 8300000, guid: 06705d0498b234942bc40bf27eb30da4, type: 3}
+    - {fileID: 8300000, guid: cb01659a86eedfd4b97c47d2ef4ac984, type: 3}
+    - {fileID: 8300000, guid: 6267dbd3fbc1d6c448e27100893b76f1, type: 3}
+    Volume: 0.11
+    PitchMin: 0.95
+    PitchMax: 1.05
+    Cooldown: 0.3
+  _dragonEntrance:
+    Clips:
+    - {fileID: 8300000, guid: 7d318c8b54e60be48a147f17a95ad13e, type: 3}
+    Volume: 0.3
+    PitchMin: 1
+    PitchMax: 1
+    Cooldown: 0
+  _dragonAttackStart:
+    Clips:
+    - {fileID: 8300000, guid: c2622d56f0dd6ac4090b60cc807d1a64, type: 3}
+    Volume: 0.25
+    PitchMin: 1
+    PitchMax: 1
+    Cooldown: 0
+  _levelWin:
+    Clips:
+    - {fileID: 8300000, guid: 431dfa3ff4399aa438882eba92f91735, type: 3}
+    Volume: 0.2
+    PitchMin: 1
+    PitchMax: 1
+    Cooldown: 0
+  _levelLose:
+    Clips:
+    - {fileID: 8300000, guid: 76f0139323c284e41b1dd8948efd3298, type: 3}
+    Volume: 0.25
+    PitchMin: 1.1
+    PitchMax: 1.1
+    Cooldown: 0
+  _foxyDeath:
+    Clips:
+    - {fileID: 8300000, guid: 69a547100f329ce44b25fd063ccd402d, type: 3}
+    Volume: 0.6
+    PitchMin: 1
+    PitchMax: 1
+    Cooldown: 0
+  _foxySaved:
+    Clips:
+    - {fileID: 8300000, guid: 23c764c07e707c243ba776617fe7d3cc, type: 3}
+    Volume: 0.35
+    PitchMin: 1
+    PitchMax: 1
+    Cooldown: 0

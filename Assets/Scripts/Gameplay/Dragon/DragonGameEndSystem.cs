@@ -1,5 +1,8 @@
 ﻿using Leopotam.EcsLite;
+using UnityEngine;
 using Luna.Unity;
+using Playeble.Scripts.Gameplay.Audio;
+using Playeble.Scripts.Gameplay.Kitten;
 
 namespace Playeble.Scripts.Gameplay.Dragon
 {
@@ -21,6 +24,8 @@ namespace Playeble.Scripts.Gameplay.Dragon
         private EcsFilter _spawnProgressFilter;
         private EcsPool<DragonPart> _partPool;
         private EcsPool<DragonSpawnProgress> _progressPool;
+        private EcsFilter _headsFilter;
+        private EcsPool<DragonHeadComponent> _headPool;
         private readonly GameContext _ctx;
         private bool _gameEndedSent;
 
@@ -32,16 +37,91 @@ namespace Playeble.Scripts.Gameplay.Dragon
             _spawnProgressFilter = _world.Filter<DragonSpawnProgress>().End();
             _partPool = _world.GetPool<DragonPart>();
             _progressPool = _world.GetPool<DragonSpawnProgress>();
+            _headsFilter = _world.Filter<DragonHeadComponent>().End();
+            _headPool = _world.GetPool<DragonHeadComponent>();
         }
 
         public void Run(IEcsSystems systems)
         {
+            var kitten = _ctx != null ? _ctx.Kitten : null;
             var hasReachedEndEvent = _reachedEndEventFilter.GetEntitiesCount() > 0;
-            if (!_gameEndedSent && (hasReachedEndEvent || HasAllBodyPartsUnwound()))
+
+            // С котёнком проигрыш — когда у него кончились сердца (KittenSystem),
+            // без котёнка — как раньше, сразу при достижении конца пути.
+            var isLost = kitten != null ? _ctx.KittenDead : hasReachedEndEvent;
+            if (!_gameEndedSent && (isLost || HasAllBodyPartsUnwound()))
             {
                 _gameEndedSent = true;
+                if (isLost)
+                {
+                    if (kitten != null)
+                    {
+                        kitten.SetMood(KittenMood.Lost);
+                        _ctx.PlaySfx(SfxType.FoxyDeath);
+                    }
+                    else
+                    {
+                        _ctx.PlaySfx(SfxType.DragonAttackStart);
+                    }
+
+                    _ctx.PlaySfx(SfxType.LevelLose);
+                }
+                else
+                {
+                    KillDragon();
+                    if (kitten != null)
+                    {
+                        kitten.SetMood(KittenMood.Won);
+                        _ctx.PlaySfx(SfxType.FoxySaved);
+                    }
+
+                    _ctx.PlaySfx(SfxType.LevelWin);
+                }
+
                 LifeCycle.GameEnded();
                 _ctx.RiseGameEndAction();
+            }
+        }
+
+        /// <summary>
+        /// WoolCrush DeathAnimationSystem + DragonProxy(Killed): дракон смотан до хвоста —
+        /// триггер "Death", огонь гаснет, проигрываются частицы смерти.
+        /// </summary>
+        private void KillDragon()
+        {
+            if (_ctx != null)
+            {
+                _ctx.DragonKilled = true;
+                _ctx.DragonAttacking = false;
+            }
+
+            var entities = _headsFilter.GetRawEntities();
+            var count = _headsFilter.GetEntitiesCount();
+            for (var i = 0; i < count; i++)
+            {
+                var head = _headPool.Get(entities[i]);
+                // DragonProxy.Refresh(Killed): триггер Death, огонь гаснет через Stop() (частицы догорают).
+                if (head.DragonHeadAnimator != null)
+                {
+                    head.DragonHeadAnimator.SetTrigger("Death");
+                }
+
+                DragonBreathView.StopBreath(head);
+
+                var death = head.DragonDeathEffect;
+                if (death != null)
+                {
+                    if (!death.activeSelf)
+                    {
+                        death.SetActive(true);
+                    }
+
+                    var particles = death.GetComponent<ParticleSystem>();
+                    if (particles != null)
+                    {
+                        particles.Play(true);
+                    }
+                }
             }
         }
 

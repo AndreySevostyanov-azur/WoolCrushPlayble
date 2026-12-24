@@ -40,6 +40,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
     {
         public Animator DragonHeadAnimator;
         public GameObject DragonFireEffect;
+        public ParticleSystem DragonFireParticles;
         public GameObject DragonDeathEffect;
     }
     
@@ -67,6 +68,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
     {
         public int RemovedBodyIndex;
         public float ShiftDistance;
+        public float Duration;
     }
 
     public struct DragonRebukeState
@@ -81,7 +83,8 @@ namespace Playeble.Scripts.Gameplay.Dragon
     {
         public int BodySpawned;
         public bool TailSpawned;
-        public float MaxHeadDistanceReached;
+        public float TrailingDistance;
+        public float ActiveCompensation;
     }
 }
 

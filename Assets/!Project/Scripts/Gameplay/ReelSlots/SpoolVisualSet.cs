@@ -20,5 +20,13 @@ namespace AzurGames.Wool.Gameplay
 
             return CoilsImage[index].transform.position;
         }
+
+        public Transform GetCoilTransform(int index)
+        {
+            if (index >= CoilsImage.Length)
+                index = CoilsImage.Length - 1;
+
+            return CoilsImage[index] != null ? CoilsImage[index].transform : null;
+        }
     }
 }
