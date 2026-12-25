@@ -59,6 +59,16 @@ namespace Playeble.Scripts.Gameplay.Dragon
         public Colors Type;
     }
 
+    public struct DragonScaleReachState
+    {
+        public bool FirstFrameSkipped;
+    }
+
+    public struct DragonPathPosition
+    {
+        public float Distance;
+    }
+
     public struct DragonScaleMarkerRef
     {
         public DragonScaleMarker Value;
@@ -87,4 +97,3 @@ namespace Playeble.Scripts.Gameplay.Dragon
         public float ActiveCompensation;
     }
 }
-

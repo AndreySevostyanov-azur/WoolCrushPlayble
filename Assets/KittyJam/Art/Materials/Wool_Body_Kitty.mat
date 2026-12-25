@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Wool_Body_Kitty
+  m_Shader: {fileID: 4800000, guid: f5c8f25d1886440013f5cfd2ee51eef1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 764b64276583f3d4cacb9a9f31f434f8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionTex:
+        m_Texture: {fileID: 2800000, guid: 24541fa4722b98d43b313639830d9c16, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _UseSecondUV: 1
+    - _ColorCount: 9
+    - _ColorOffset: 3.3
+    - _GradPower: 1
+    - _Highlight: 0
+    - _NormalizeShading: 1
+    - _OcclusionStrength: 0
+    - _Outline: 0
+    - _OutlineBump: 0
+    - _OutlineStencilRef: 64
+    - _ShowRawShading: 0
+    - _cutout: 1
+    m_Colors:
+    - _HighlightColor: {r: 1, g: 1, b: 1, a: 0}
+    - _HighlightDirection: {r: -0.33, g: 0.92, b: -0.2, a: 1}
+    - _HighlightEdges: {r: 0.99, g: 1.02, b: 0, a: 0}
+    - _LightDirection: {r: 0.53, g: 0.72, b: 1.01, a: 0}
+    - _LocalBoundsCenter: {r: 0, g: 0, b: 0, a: 0}
+    - _LocalBoundsExtents: {r: 0, g: 0, b: 0, a: 0}
+    - _OcclusionBalance: {r: 0.82, g: 0.99, b: -0.01, a: 0}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 0.5803922}
+    - _ShadingRemap: {r: -0.14, g: 0.64, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

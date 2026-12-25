@@ -48,7 +48,8 @@ namespace Playeble.Scripts.Gameplay.Dragon
 
             // С котёнком проигрыш — когда у него кончились сердца (KittenSystem),
             // без котёнка — как раньше, сразу при достижении конца пути.
-            var isLost = kitten != null ? _ctx.KittenDead : hasReachedEndEvent;
+            var autoWinActive = _ctx != null && _ctx.AutoWinActive;
+            var isLost = !autoWinActive && (kitten != null ? _ctx.KittenDead : hasReachedEndEvent);
             if (!_gameEndedSent && (isLost || HasAllBodyPartsUnwound()))
             {
                 _gameEndedSent = true;
@@ -127,7 +128,17 @@ namespace Playeble.Scripts.Gameplay.Dragon
 
         private bool HasAllBodyPartsUnwound()
         {
-            if (_ctx == null || _ctx.DragonBodySegmentsCount <= 0)
+            if (_ctx == null)
+            {
+                return false;
+            }
+
+            if (_ctx.AutoWinActive)
+            {
+                return !HasAnyBodyPart();
+            }
+
+            if (_ctx.DragonBodySegmentsCount <= 0)
             {
                 return false;
             }

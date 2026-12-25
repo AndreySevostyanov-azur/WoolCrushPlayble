@@ -1,7 +1,7 @@
 {
     "version": "7.1.0",
     "projectId": "7e8230cc-65de-4aba-8d6c-64c69b51c8cd",
-    "applicationID": 36343,
+    "applicationID": 0,
     "creativeName": "NewFeeling",
     "pgServer": "EU",
     "window": {
@@ -140,14 +140,16 @@
                 "Assets/_Azur/_SharedAssets/Localization/Configurations/FontSettingsTMP.asset",
                 "Assets/_Playable/_SharedAssets/Localization/Configurations/FontSettingsTMP.asset",
                 "Assets/PlayablesPlugins/Localization/Configurations/FontSettingsTMP.asset",
-                "Assets/PlayablesPlugins/Localization/Examples/ExampleAssets/Configurations/FontSettingsTMP.asset"
+                "Assets/PlayablesPlugins/Localization/Examples/ExampleAssets/Configurations/FontSettingsTMP.asset",
+                "Assets/TextMesh Pro/Resources/TMP Settings.asset"
             ]
         },
         "scenes": [
-            "Assets/Playable/Scenes/Template.unity"
+            "Assets/Playable/Scenes/KittyJamMaze.unity"
         ],
         "disabledScenes": [
             "Assets/Playable/Scenes/Playable_4.unity",
+            "Assets/Playable/Scenes/Template.unity",
             "Assets/Playable/Scenes/Template_2.unity"
         ],
         "startupScene": 0,
@@ -3337,10 +3339,6 @@
                 "excluded": true
             },
             {
-                "name": "UnityEngine.Vector2Int",
-                "excluded": true
-            },
-            {
                 "name": "UnityEngine.WheelCollider.FrictionController",
                 "excluded": true
             },
@@ -6274,7 +6272,7 @@
             },
             {
                 "name": "UnityEngine.Space",
-                "excluded": true
+                "excluded": false
             },
             {
                 "name": "UnityEngine.SpriteAlignment",
@@ -9190,6 +9188,30 @@
             },
             {
                 "name": "Playeble.Scripts.Gameplay.Kitten.KittenMood",
+                "excluded": false
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Dragon.DragonPathPosition",
+                "excluded": true
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.Dragon.DragonScaleReachState",
+                "excluded": true
+            },
+            {
+                "name": "Playeble.Scripts.Gameplay.ReelSlots.ReelWindSystem.SlotCandidate",
+                "excluded": true
+            },
+            {
+                "name": "KittyJam.GameSound",
+                "excluded": false
+            },
+            {
+                "name": "KittyJam.Kitten.State",
+                "excluded": false
+            },
+            {
+                "name": "KittyJam.MazeGame.Stage",
                 "excluded": false
             }
         ],
@@ -13182,7 +13204,7 @@
                     },
                     {
                         "name": "Enqueue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetEnumerator",
@@ -13198,7 +13220,7 @@
                     },
                     {
                         "name": "Dequeue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Peek",
@@ -13218,11 +13240,11 @@
                     },
                     {
                         "name": "SetCapacity",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "MoveNext",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TrimExcess",
@@ -15046,7 +15068,7 @@
                     },
                     {
                         "name": "Next$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetSampleForLargeRange",
@@ -16074,7 +16096,7 @@
                     },
                     {
                         "name": "PingPong",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SmoothDamp",
@@ -18668,7 +18690,7 @@
                     },
                     {
                         "name": "localEulerAngles#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "localEulerAngles#set",
@@ -18688,7 +18710,7 @@
                     },
                     {
                         "name": "right#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "right#set",
@@ -18796,7 +18818,7 @@
                     },
                     {
                         "name": "Rotate",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Rotate$1",
@@ -18804,7 +18826,7 @@
                     },
                     {
                         "name": "Rotate$2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RotateAround",
@@ -19378,7 +19400,7 @@
                     },
                     {
                         "name": "orthographicSize#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "orthographic#set",
@@ -19486,7 +19508,7 @@
                     },
                     {
                         "name": "WorldToViewportPoint",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ViewportToScreenPoint",
@@ -19874,7 +19896,7 @@
                     },
                     {
                         "name": "sharedMaterials#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sharedMaterials#set",
@@ -24582,7 +24604,7 @@
                     },
                     {
                         "name": "bounds#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "triangles#get",
@@ -24958,11 +24980,11 @@
                     },
                     {
                         "name": "OnDisable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "RemoveCanvasGroup",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
@@ -26544,7 +26566,7 @@
                     },
                     {
                         "name": "alpha#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "enableVertexGradient#get",
@@ -31458,7 +31480,7 @@
                     },
                     {
                         "name": "OnDidApplyAnimationProperties",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -31866,11 +31888,11 @@
                     },
                     {
                         "name": "sharedMesh#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sharedMesh#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
@@ -31878,7 +31900,7 @@
                     },
                     {
                         "name": "UpdateMeshInHandle",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -33684,7 +33706,7 @@
                     },
                     {
                         "name": "GetState",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -33850,11 +33872,11 @@
                     },
                     {
                         "name": "shortNameHash#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "IsName",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnStateExit",
@@ -33920,7 +33942,7 @@
                 "instanceMethods": [
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CheckTransitionConditions",
@@ -33964,7 +33986,7 @@
                     },
                     {
                         "name": "GetState$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetBehaviour",
@@ -34274,11 +34296,11 @@
                     },
                     {
                         "name": "ResetTrigger$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ResetTrigger",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetFloat$1",
@@ -34306,15 +34328,15 @@
                     },
                     {
                         "name": "SetInt",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetInteger$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetInteger",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetBool$1",
@@ -34334,7 +34356,7 @@
                     },
                     {
                         "name": "GetCurrentAnimatorStateInfo",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetLayerWeight",
@@ -34354,7 +34376,7 @@
                     },
                     {
                         "name": "Update",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
@@ -34370,11 +34392,11 @@
                     },
                     {
                         "name": "Play$4",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Play$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Play",
@@ -34390,7 +34412,7 @@
                     },
                     {
                         "name": "Rebind",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "StopPlayback",
@@ -34418,7 +34440,7 @@
                     },
                     {
                         "name": "IsInTransition",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetNextAnimatorStateInfo",
@@ -37058,7 +37080,7 @@
                     },
                     {
                         "name": "isPlaying#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "isPaused#get",
@@ -37206,7 +37228,7 @@
                     },
                     {
                         "name": "Play$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Pause",
@@ -37226,11 +37248,11 @@
                     },
                     {
                         "name": "Stop$2",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Emit",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Clear",
@@ -38202,47 +38224,47 @@
                     },
                     {
                         "name": "positionCount#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "colorGradient#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "colorGradient#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "textureMode#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "textureMode#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "alignment#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "alignment#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "widthCurve#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "widthCurve#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "time#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "time#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "startWidth#get",
@@ -38250,7 +38272,7 @@
                     },
                     {
                         "name": "startWidth#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "endWidth#get",
@@ -38258,39 +38280,39 @@
                     },
                     {
                         "name": "endWidth#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "widthMultiplier#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "widthMultiplier#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "numCornerVertices#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "numCornerVertices#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "numCapVertices#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "numCapVertices#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "minVertexDistance#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "minVertexDistance#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "startColor#get",
@@ -38298,7 +38320,7 @@
                     },
                     {
                         "name": "startColor#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "endColor#get",
@@ -38306,15 +38328,15 @@
                     },
                     {
                         "name": "endColor#set",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "AddPosition",
@@ -38326,7 +38348,7 @@
                     },
                     {
                         "name": "SetPosition",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetPositions",
@@ -38334,11 +38356,11 @@
                     },
                     {
                         "name": "GetPosition",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnEnable",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnDisable",
@@ -38346,19 +38368,19 @@
                     },
                     {
                         "name": "OnBeforeRender",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "OnCameraPreCull",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Update",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "UpdatePoints",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Clear",
@@ -39378,7 +39400,7 @@
                     },
                     {
                         "name": "sharedMesh#get",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "sharedMesh#set",
@@ -39672,7 +39694,7 @@
                     },
                     {
                         "name": "SetParameter$4",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetParameter$5",
@@ -39684,7 +39706,7 @@
                     },
                     {
                         "name": "SetParameter$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "SetParameter$2",
@@ -39784,7 +39806,7 @@
                     },
                     {
                         "name": "SetVector",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "GetFloatArray$1",
@@ -41154,7 +41176,7 @@
                     },
                     {
                         "name": "ForceComplete",
-                        "excluded": true
+                        "excluded": false
                     }
                 ]
             },
@@ -42771,6 +42793,14 @@
                     {
                         "name": "DragonStopRemaining#get",
                         "excluded": false
+                    },
+                    {
+                        "name": "ToScreenHeightFraction",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GetWindZoneScreenHeight01",
+                        "excluded": true
                     }
                 ]
             },
@@ -43495,10 +43525,6 @@
                 "staticMethods": [],
                 "instanceMethods": [
                     {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
                         "name": "ApplyTransform",
                         "excluded": false
                     },
@@ -43971,6 +43997,14 @@
                     {
                         "name": "RequestDragonPull",
                         "excluded": false
+                    },
+                    {
+                        "name": "CompareSlotCandidates",
+                        "excluded": true
+                    },
+                    {
+                        "name": "AdvanceFirstFrameStates",
+                        "excluded": true
                     }
                 ]
             },
@@ -44903,46 +44937,6 @@
                 ]
             },
             {
-                "className": "Playeble.Scripts.Gameplay.LunaStretchParticleFix",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "Same",
-                        "excluded": false
-                    },
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LateUpdate",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Apply",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
-                "className": "Playeble.Scripts.Gameplay.LunaParticleCustomData",
-                "staticMethods": [],
-                "instanceMethods": [
-                    {
-                        "name": "init",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Awake",
-                        "excluded": false
-                    }
-                ]
-            },
-            {
                 "className": "Playeble.Scripts.Gameplay.Dragon.DragonBreathView",
                 "staticMethods": [],
                 "instanceMethods": [
@@ -45006,6 +45000,1148 @@
                     },
                     {
                         "name": "TryGetTrackScaleRelativeToAuthored",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "UnityEngine.Vector2Int",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "zero#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "one#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "up#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "down#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "left#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "right#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Distance",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Min",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Max",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Scale",
+                        "excluded": true
+                    },
+                    {
+                        "name": "FloorToInt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "CeilToInt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "RoundToInt",
+                        "excluded": true
+                    },
+                    {
+                        "name": "op_Implicit",
+                        "excluded": true
+                    },
+                    {
+                        "name": "op_Addition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "op_Subtraction",
+                        "excluded": true
+                    },
+                    {
+                        "name": "op_Multiply$1",
+                        "excluded": true
+                    },
+                    {
+                        "name": "op_Multiply",
+                        "excluded": true
+                    },
+                    {
+                        "name": "op_Equality",
+                        "excluded": true
+                    },
+                    {
+                        "name": "op_Inequality",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "x#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "x#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "y#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "y#set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "magnitude#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "sqrMagnitude#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$ctor1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getItem",
+                        "excluded": true
+                    },
+                    {
+                        "name": "setItem",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Set",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Clamp",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "toString",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.CameraFit",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "View#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ToScreenFraction",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.ColorPlan",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "CanInsert",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CanClose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Append",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Flatten",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PaintKittens",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PaintScarf",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PickKittenColor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PickWeighted",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PickFromLayer",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShiftRareColors",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Split",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.ColorPlan.Segment",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.ConveyorEnd",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Toggle",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Begin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetDestroyColor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyDanger",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetFloat",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.Curves",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Build",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.GameSounds",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.Hud",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsTutorialRunning#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Begin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SkipTutorial",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PointHand",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowWin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowLose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowEndCard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickTutorial",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickDanger",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickWin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickLose",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.Kitten",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsOpen#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsClosed#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsGone#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HasLeft#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Position#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Begin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Open",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayClosedTap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "PlayRefusal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Run",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateTap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateIdle",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateRun",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BeginJump",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateJump",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ApplyPose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShiftTrail",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ScheduleIdle",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.KittenGrid",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "World",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WorldPositions",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CollectReachable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindExit",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Restore",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IndexOf",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.KittyMaterial",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetColor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetCutout",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetLight",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LocalBounds",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RootBoneBounds",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.LevelRules",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.MazeGame",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsOverUi",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SlotPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsWon#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsLost#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Kittens#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Slots#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Scarf#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TryTap",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Start",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ReadInput",
+                        "excluded": false
+                    },
+                    {
+                        "name": "KittenAt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindFreeSlot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Send",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OpenReachable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LandKittens",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "CountWaiting",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AreAllKittensLanded",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FinishRows",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MarkReachable",
+                        "excluded": false
+                    },
+                    {
+                        "name": "AssignRows",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Insert",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FindRow",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Annihilate",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FirstVisibleColor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Win",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Enter",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowCardAfter",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Present",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FirstOpen",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.PathTrack",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "Total#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Evaluate",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.RopeStrip",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Triangles",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Show",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Hide",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetPose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Rebuild",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WriteMesh",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Progress",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Wave",
+                        "excluded": false
+                    },
+                    {
+                        "name": "EndWave",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Initialize",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.Scarf",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Rows#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Track#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsEmpty#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HeadDistance#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsEndangered#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsRushing#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HasReachedEnd#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsAnnihilating#get",
+                        "excluded": true
+                    },
+                    {
+                        "name": "IsAnnihilated#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Begin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BeginAnnihilation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TickAnnihilation",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Speed",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Push",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Pull",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Chain",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Grow",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Place",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Place$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Rent",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Release",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.ScarfRow",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "IsTail#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsPulled#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.SlotRow",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.SlotView",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Remaining#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "IsFree#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "WorldCenter#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Reserve",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Occupy",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BeginWind",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FinishWind",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Leave",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateRope",
+                        "excluded": false
+                    },
+                    {
+                        "name": "UpdateCounter",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.SoundEntry",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.SpoolRing",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetColor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetLight",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetVisible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Apply",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Initialize",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Material#get",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.SpoolView",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ThreadPosition#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Begin",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetRings",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Disappear",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RestorePose",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RememberPose",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.StoreButton",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "OpenStore",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Awake",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.SparkBurst",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "ctor",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Tick",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Fire",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "KittyJam.Trumpet",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Bind",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Play",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Update",
                         "excluded": false
                     }
                 ]
@@ -45186,6 +46322,16 @@
                         "script": "",
                         "ext": "",
                         "name": "Assets/!Project/Fonts/Baloo2-Regular SDF.asset"
+                    },
+                    {
+                        "maxWidth": 1024,
+                        "maxHeight": 1024,
+                        "format": "png32",
+                        "compression": "none",
+                        "quality": 65,
+                        "script": "",
+                        "ext": "",
+                        "name": "Assets/KittyJam/Fonts/Nunito SDF.asset"
                     }
                 ]
             },

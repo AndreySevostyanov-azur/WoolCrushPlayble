@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Playable/Scenes/Playable_4.unity
     guid: e1f19d2df83044ed48a4e6dd3a1fcac6
+  - enabled: 1
+    path: Assets/Playable/Scenes/KittyJamMaze.unity
+    guid: 5447d2346aec4644ea28a793243d7554
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

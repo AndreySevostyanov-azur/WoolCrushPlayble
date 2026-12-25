@@ -209,6 +209,7 @@ namespace Playeble.Scripts
             // 0% = низ экрана, 100% = верх. Через anchors -> доля высоты экрана
             // (разрешение-независимо, корректно для динамического ресайза Luna).
             var p = Mathf.Clamp01(_windZonePercent / 100f);
+            p = GameContext.ToScreenHeightFraction(_worldCamera, _uiCanvas, p);
             _windZoneLine.anchorMin = new Vector2(0f, p);
             _windZoneLine.anchorMax = new Vector2(1f, p);
             _windZoneLine.anchoredPosition = new Vector2(0f, 0f);

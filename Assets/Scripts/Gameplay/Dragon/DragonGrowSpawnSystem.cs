@@ -10,7 +10,6 @@ namespace Playeble.Scripts.Gameplay.Dragon
     /// </summary>
     public sealed class DragonGrowSpawnSystem : IEcsInitSystem, IEcsRunSystem
     {
-        private const int MaxSpawnPerFrame = 1;
 
         private readonly GameContext _ctx;
         private EcsWorld _world;
@@ -23,6 +22,8 @@ namespace Playeble.Scripts.Gameplay.Dragon
         private EcsPool<DragonFollowHead> _followPool;
         private EcsPool<DragonPart> _partPool;
         private EcsPool<DragonScaleColor> _colorPool;
+        private EcsPool<DragonScaleReachState> _reachStatePool;
+        private EcsPool<DragonPathPosition> _pathPositionPool;
         private EcsPool<DragonScaleMarkerRef> _markerPool;
 
         private bool _loggedInit;
@@ -47,6 +48,8 @@ namespace Playeble.Scripts.Gameplay.Dragon
             _followPool = _world.GetPool<DragonFollowHead>();
             _partPool = _world.GetPool<DragonPart>();
             _colorPool = _world.GetPool<DragonScaleColor>();
+            _reachStatePool = _world.GetPool<DragonScaleReachState>();
+            _pathPositionPool = _world.GetPool<DragonPathPosition>();
             _markerPool = _world.GetPool<DragonScaleMarkerRef>();
 
             _headFilter = _world
@@ -73,6 +76,11 @@ namespace Playeble.Scripts.Gameplay.Dragon
                     _loggedRun = true;
                     Debug.Log($"DragonGrowSpawnSystem.Run skipped: ctx/path/root missing. ctx={(_ctx==null?"null":"ok")} path={(_ctx!=null&&_ctx.DragonPath!=null?"ok":"null")} root={(_ctx!=null&&_ctx.DragonRoot!=null?"ok":"null")}");
                 }
+                return;
+            }
+
+            if (_ctx.AutoWinActive)
+            {
                 return;
             }
 
@@ -133,9 +141,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
                     Debug.Log($"DragonGrowSpawnSystem.Run: headDistance={headMove.Distance:0.###} spawned={progress.BodySpawned}/{totalBody} tail={progress.TailSpawned}");
                 }
 
-                var spawnedThisFrame = 0;
-                while (spawnedThisFrame < MaxSpawnPerFrame
-                       && progress.BodySpawned < totalBody
+                while (progress.BodySpawned < totalBody
                        && trailing >= spacing)
                 {
                     var distance = trailing - spacing;
@@ -147,11 +153,9 @@ namespace Playeble.Scripts.Gameplay.Dragon
 
                     trailing = distance;
                     progress.BodySpawned++;
-                    spawnedThisFrame++;
                 }
 
                 if (!progress.TailSpawned
-                    && spawnedThisFrame == 0
                     && progress.BodySpawned >= totalBody
                     && trailing >= spacing)
                 {
@@ -198,11 +202,14 @@ namespace Playeble.Scripts.Gameplay.Dragon
             _partPool.Add(e);
             _colorPool.Add(e);
             _markerPool.Add(e);
+            _reachStatePool.Add(e);
 
+            _pathPositionPool.Add(e);
             SetComponent(_transformPool, e, new TransformRef { Value = tr });
             SetComponent(_pathPool, e, new SplinePathRef { Path = _ctx.DragonPath });
             SetComponent(_partPool, e, new DragonPart { Kind = DragonPartKind.Body, Index = index });
 
+            SetComponent(_pathPositionPool, e, new DragonPathPosition { Distance = distance });
             var packedHead = _world.PackEntity(headEntity);
             SetComponent(_followPool, e, new DragonFollowHead { Head = packedHead, OffsetDistance = offsetDistance });
 
@@ -423,4 +430,3 @@ namespace Playeble.Scripts.Gameplay.Dragon
         }
     }
 }
-

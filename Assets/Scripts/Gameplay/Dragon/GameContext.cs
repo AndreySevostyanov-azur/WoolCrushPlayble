@@ -3,6 +3,7 @@ using Cinemachine;
 using AzurGames.Wool.Gameplay;
 using Gameplay;
 using UnityEngine;
+using UnityEngine.UI;
 using Playeble.Scripts.Gameplay;
 using Playeble.Scripts.Gameplay.Audio;
 using Playeble.Scripts.Gameplay.Kitten;
@@ -87,6 +88,37 @@ namespace Playeble.Scripts.Gameplay.Dragon
             }
         }
 
+        public float GetWindZoneScreenHeight01()
+        {
+            return ToScreenHeightFraction(WorldCamera, UiCanvas, WindZoneHeight01);
+        }
+
+        public static float ToScreenHeightFraction(Camera camera, Canvas canvas, float referenceHeightFraction)
+        {
+            if (camera == null || canvas == null)
+            {
+                return referenceHeightFraction;
+            }
+
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            if (scaler == null || scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize
+                || scaler.screenMatchMode != CanvasScaler.ScreenMatchMode.Expand)
+            {
+                return referenceHeightFraction;
+            }
+
+            var width = camera.pixelWidth;
+            var height = camera.pixelHeight;
+            var reference = scaler.referenceResolution;
+            if (width <= 0 || height <= 0 || reference.x <= 0f || reference.y <= 0f)
+            {
+                return referenceHeightFraction;
+            }
+
+            var referenceAspect = reference.x / reference.y;
+            var stretch = Mathf.Max(1f, referenceAspect / (width / (float)height));
+            return 0.5f + (referenceHeightFraction - 0.5f) / stretch;
+        }
         public Action GameEnd;
 
         public GameContext(

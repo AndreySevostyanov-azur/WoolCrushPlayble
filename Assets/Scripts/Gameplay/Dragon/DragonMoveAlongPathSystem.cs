@@ -36,6 +36,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
         private EcsPool<DragonSpawnProgress> _progressPool;
         private EcsPool<DragonFollowHead> _followPool;
         private EcsPool<DragonPart> _partPool;
+        private EcsPool<DragonPathPosition> _pathPositionPool;
         private EcsPool<DragonRebukeState> _rebukeStatePool;
         private EcsPool<DragonRebukeRequestEvent> _rebukeRequestPool;
         private EcsPool<DragonReachedEndEvent> _reachedEndEventPool;
@@ -52,6 +53,7 @@ namespace Playeble.Scripts.Gameplay.Dragon
             _progressPool = _world.GetPool<DragonSpawnProgress>();
             _followPool = _world.GetPool<DragonFollowHead>();
             _partPool = _world.GetPool<DragonPart>();
+            _pathPositionPool = _world.GetPool<DragonPathPosition>();
             _rebukeStatePool = _world.GetPool<DragonRebukeState>();
             _rebukeRequestPool = _world.GetPool<DragonRebukeRequestEvent>();
             _reachedEndEventPool = _world.GetPool<DragonReachedEndEvent>();
@@ -89,6 +91,8 @@ namespace Playeble.Scripts.Gameplay.Dragon
             var trSparse = _transformPool.GetRawSparseItems();
             var partDense = _partPool.GetRawDenseItems();
             var partSparse = _partPool.GetRawSparseItems();
+            var pathPositionDense = _pathPositionPool.GetRawDenseItems();
+            var pathPositionSparse = _pathPositionPool.GetRawSparseItems();
             var rebukeStateDense = _rebukeStatePool.GetRawDenseItems();
             var rebukeStateSparse = _rebukeStatePool.GetRawSparseItems();
             var rebukeRequestDense = _rebukeRequestPool.GetRawDenseItems();
@@ -274,6 +278,17 @@ namespace Playeble.Scripts.Gameplay.Dragon
                 if (distance > length)
                 {
                     distance = length;
+                }
+
+                if (part.Kind == DragonPartKind.Body && followEntity < pathPositionSparse.Length)
+                {
+                    var positionIdx = pathPositionSparse[followEntity];
+                    if (positionIdx > 0)
+                    {
+                        var position = pathPositionDense[positionIdx];
+                        position.Distance = distance;
+                        pathPositionDense[positionIdx] = position;
+                    }
                 }
 
                 ApplyTransform(path, distance, tr);
@@ -504,4 +519,3 @@ namespace Playeble.Scripts.Gameplay.Dragon
         }
     }
 }
-
